@@ -17,3 +17,11 @@ Every repository is held to the standard tsong holds for its [OpenSSF Best Pract
 
 - `docs/`: notes and policies. [todo.md](docs/todo.md) holds the open work, and [bestpractices/](docs/bestpractices/) each repository's badge answers, ready to paste in when it registers.
 - `assets/`: logos.
+- `scripts/new-repo.sh`: creates a repository from [dzong-labs/template](https://github.com/dzong-labs/template) and applies the standard: squash-only merges with auto-merge and branch deletion, Discussions and the wiki on, web commit sign-off, immutable releases, private vulnerability reporting, the `dzong-labs` code security configuration, the `main` and `release tags` rulesets, and a project copied from Tsong's. It opens a pull request that fills in the template's placeholders, `{{repo}}`, `{{Repo}}`, `{{crate}}`, `{{description}}` and `{{date}}`. `--rust` also moves the template's `rust/` layer to the root: a starter crate with tsong's lints, `rust.yml`, CodeQL for Rust, a release that adds the packaged crate, `deny.toml`, `rust-toolchain.toml` and the cargo hooks. Run again on an existing repository, it fixes drift, and a DCO hook, `dco.sh` or DCO workflow that isn't byte-identical to the template's comes back in the same kind of pull request; `--check` only reports drift. A private repository gets no rulesets, which need GitHub Team on a private repository, and no private vulnerability reporting, which GitHub offers on public repositories only. `--dry-run` prints each change instead of making it.
+
+  ```sh
+  scripts/new-repo.sh <name> "<description>" [--rust] [--private] [--dry-run]
+  scripts/new-repo.sh --check <name> [--rust]
+  ```
+
+  The required checks follow the repository's own workflows: `dco` always, `Analyze (<language>)` for each CodeQL language, and `passed` where a workflow has that gate job.
