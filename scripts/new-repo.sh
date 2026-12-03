@@ -43,9 +43,18 @@ while [ $# -gt 0 ]; do
   shift
 done
 [[ $repo =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || usage
-# The description lands in TOML, YAML and JSON strings unescaped.
-if [[ $description == *[\"\\[:cntrl:]]* || $description == *'{{'* ]]; then
-  echo "the description can't contain quotes, backslashes, control characters or {{" >&2
+check_crate_name() {
+  if [ "$mode" = apply ] && [ "$rust" = true ] && ! [[ ${repo,,} =~ ^[a-z][a-z0-9_-]*$ ]]; then
+    echo "a Rust repository's name is also its crate's, so it starts with a letter and has only letters, digits, - and _" >&2
+    exit 2
+  fi
+}
+check_crate_name
+# The description lands unescaped in README.md, Cargo.toml, lib.rs's //! doc
+# comment and the API's JSON, and rustdoc -D warnings reads <, >, `, [, ] and
+# bare URLs there as markup.
+if [[ $description == *[\"\\\<\>\`\[\][:cntrl:]]* || $description == *'{{'* || $description == *'://'* ]]; then
+  echo "the description can't contain quotes, backslashes, <, >, backticks, brackets, URLs, control characters or {{" >&2
   exit 2
 fi
 
@@ -109,7 +118,7 @@ check_settings() {
 }
 
 check_security() {
-  local have config
+  local have
   have=$(gh api "repos/$full/immutable-releases" --jq '"enabled=\(.enabled)"' 2> /dev/null || echo enabled=false)
   compare "immutable releases" "$have" enabled=true ||
     change api -X PUT "repos/$full/immutable-releases"
@@ -121,23 +130,20 @@ check_security() {
       change api -X PUT "repos/$full/private-vulnerability-reporting"
   fi
 
-  config=$(gh api "orgs/$org/code-security/configurations" --jq ".[] | select(.name == \"$security_config_name\") | .id")
-  if [ -z "$config" ]; then
-    echo "$org has no code security configuration named $security_config_name" >&2
-    exit 1
-  fi
-  have=$(gh api "repos/$full/code-security-configuration" --jq '"configuration=\(.configuration.name)"' 2> /dev/null || true)
-  if ! compare "code security" "${have:-configuration=none}" "configuration=$security_config_name"; then
+  have=$(gh api "repos/$full/code-security-configuration" \
+    --jq '"configuration=\(.configuration.name)", "status=\(.status | sub("^(enforced|attaching|updating)$"; "attached"))"' 2> /dev/null || true)
+  if ! compare "code security" "${have:-configuration=none}" "configuration=$security_config_name
+status=attached"; then
     echo "{\"scope\":\"selected\",\"selected_repository_ids\":[$repo_id]}" |
-      change api -X POST "orgs/$org/code-security/configurations/$config/attach" --input -
+      change api -X POST "orgs/$org/code-security/configurations/$security_config/attach" --input -
   fi
 }
 
-# With --rust, the rust/ layer counts before the pull request that moves it
-# to the root merges, so its checks are required from the start.
+# A rust/ layer that is moving to the root counts before its pull request
+# merges, so its checks are required from the start.
 required_checks() {
   local dirs=(.github/workflows)
-  [ "$rust" = true ] && [ -d "$tmp/repo/rust" ] && dirs+=(rust/.github/workflows)
+  [ "$rust" = true ] && [ "$from_template" = true ] && [ -d "$tmp/repo/rust" ] && dirs+=(rust/.github/workflows)
   {
     echo dco
     git -C "$tmp/repo" grep -hE "^ *(- )?languages?: *['\"]?[a-z-]+['\"]?[[:space:]]*\$" -- "${dirs[@]/%//codeql.yml}" |
@@ -244,7 +250,7 @@ check_project() {
 }
 
 sync_pull_request() {
-  local file want branch path content open crate=${repo,,} today work=() stale=()
+  local file want branch path content followups= crate=${repo,,} today work=() stale=()
   git -C "$tmp/repo" fetch -q --depth 1 "https://github.com/$org/$template.git" "$template_ref"
   for file in "${dco_files[@]}"; do
     if ! want=$(git -C "$tmp/repo" rev-parse -q --verify "FETCH_HEAD:$file"); then
@@ -256,21 +262,14 @@ sync_pull_request() {
       stale+=("$file")
     fi
   done
-  if [ "$is_template" != true ]; then
-    if git -C "$tmp/repo" grep -qE "$placeholders" || [ -d "$tmp/repo/rust" ]; then
-      drifted "template placeholders or the rust/ layer are still on main"
-      if [ "$mode" = apply ] && [ -z "$description" ]; then
-        echo "a description is needed to fill in the template's placeholders" >&2
-        exit 2
-      fi
-      work+=("fills in the template's placeholders")
-      [ "$rust" = true ] && work+=("moves the rust/ layer to the root")
-    fi
+  if [ "$unfilled" = true ]; then
+    drifted "template placeholders or the rust/ layer are still on main"
+    work+=("fills in the template's placeholders")
+    [ "$rust" = true ] && [ -d "$tmp/repo/rust" ] && work+=("moves the rust/ layer to the root")
   fi
   [ ${#stale[@]} -gt 0 ] && work+=("brings ${stale[*]} back to the template's")
   [ ${#work[@]} -eq 0 ] || [ "$mode" = check ] && return
-  open=$(gh pr list -R "$full" --state open --json headRefName --jq '.[].headRefName')
-  if [[ $'\n'$open == *$'\n'template-sync-* ]]; then
+  if [ -n "$sync_branch" ]; then
     report "a template sync pull request is already open"
     return
   fi
@@ -282,14 +281,14 @@ sync_pull_request() {
   cd "$tmp/repo"
   git switch -q -c "$branch"
   [ ${#stale[@]} -gt 0 ] && git checkout FETCH_HEAD -- "${stale[@]}"
-  if [ "$is_template" != true ] && [ -d rust ]; then
+  if [ "$unfilled" = true ] && [ -d rust ]; then
     # Through the index, so executable bits survive file systems without them.
     [ "$rust" = true ] && git ls-tree -r HEAD rust/ | sed 's|\trust/|\t|' | git update-index --index-info
     git rm -rq --cached rust
     git checkout -- .
     rm -rf rust
   fi
-  if [ "$is_template" != true ]; then
+  if [ "$unfilled" = true ]; then
     today=$(date +%F)
     while IFS= read -r -d '' path; do
       IFS= read -r -d '' content < "$path" || true
@@ -301,12 +300,24 @@ sync_pull_request() {
       printf '%s' "$content" > "$path"
     done < <(git grep -lzIE "$placeholders" || true)
   fi
+  if [ "$unfilled" = true ]; then
+    followups="
+
+After it merges:
+"
+    [ "$visibility_now" = public ] &&
+      followups+="
+- Run \`scripts/new-repo.sh $repo\` again, so the main ruleset requires the checks this adds."
+    followups+="
+- Register $display on [bestpractices.dev](https://www.bestpractices.dev) and add its badge to the top of the README.
+- Make the continuity arrangement in GOVERNANCE.md: give a second person admin access, or make them an organization owner, then name them and their role in its Continuity section."
+  fi
   git add -A
   git commit -qs -m "Bring $display up to the template"
   git push -q origin "$branch"
   gh pr create -R "$full" --base main --head "$branch" --title "Bring $display up to the template" --body "## What and why
 
-This $(IFS=';'; echo "${work[*]}" | sed 's/;/, and /g'). scripts/new-repo.sh in $org/$org opened this pull request.
+This $(IFS=';'; echo "${work[*]}" | sed 's/;/, and /g'). scripts/new-repo.sh in $org/$org opened this pull request.$followups
 
 ## Checklist
 
@@ -316,6 +327,12 @@ This $(IFS=';'; echo "${work[*]}" | sed 's/;/, and /g'). scripts/new-repo.sh in 
 - [x] Nothing here lets an input control more than it did, or the change says how and why."
   cd - > /dev/null
 }
+
+security_config=$(gh api "orgs/$org/code-security/configurations" --jq ".[] | select(.name == \"$security_config_name\") | .id")
+if [ -z "$security_config" ]; then
+  echo "$org has no code security configuration named $security_config_name" >&2
+  exit 1
+fi
 
 if ! probe=$(gh api "repos/$full" --silent 2>&1); then
   if [[ $probe != *"Not Found"* ]]; then
@@ -329,9 +346,13 @@ if ! probe=$(gh api "repos/$full" --silent 2>&1); then
   fi
   if [ "$dry" = true ]; then
     echo "  would run: gh repo create $full --template $org/$template $visibility --description \"$description\""
+    if [ "$visibility" = --private ]; then
+      echo "  would apply the settings, project and setup pull request; private, so no rulesets"
+      exit 0
+    fi
     git clone -q --depth 1 -b "$template_ref" "https://github.com/$org/$template.git" "$tmp/repo"
     echo "  would apply the settings, rulesets, project and setup pull request; required checks:"
-    required_checks | sed 's/^/    /'
+    from_template=true required_checks | sed 's/^/    /'
     exit 0
   fi
   gh repo create "$full" --template "$org/$template" "$visibility" --description "$description" > /dev/null
@@ -343,12 +364,38 @@ if ! probe=$(gh api "repos/$full" --silent 2>&1); then
 fi
 
 repo_keys=$(sed 's/=.*//; s/.*/"&"/' <<< "$settings_want" | paste -sd,)
-repo_state=$(gh api "repos/$full" --jq ". as \$r | ([$repo_keys, \"id\", \"is_template\", \"visibility\"][] | \"\(.)=\(\$r[.])\")")
+repo_state=$(gh api "repos/$full" --jq ". as \$r | ([$repo_keys, \"id\", \"is_template\", \"visibility\"][] | \"\(.)=\(\$r[.])\"),
+  \"template=\(.template_repository.full_name // \"\")\"")
 repo_id=$(sed -n 's/^id=//p' <<< "$repo_state")
 is_template=$(sed -n 's/^is_template=//p' <<< "$repo_state")
 visibility_now=$(sed -n 's/^visibility=//p' <<< "$repo_state")
+# Only a repository generated from the template has placeholders to fill; in
+# any other, such as dzong-labs, they would match literals like this script's.
+from_template=false
+[ "$(sed -n 's/^template=//p' <<< "$repo_state")" = "$org/$template" ] && from_template=true
 rulesets=$(gh api "repos/$full/rulesets" --jq '.[] | "\(.name)=\(.id)"')
 git clone -q --depth 1 "https://github.com/$full.git" "$tmp/repo"
+sync_branch=$(gh pr list -R "$full" --state open -L 1000 --json headRefName,isCrossRepository \
+  --jq 'first(.[] | select(.isCrossRepository | not).headRefName | select(startswith("template-sync-"))) // empty')
+if [ -e "$tmp/repo/.github/workflows/rust.yml" ]; then
+  rust=true
+elif [ -n "$sync_branch" ]; then
+  if probe=$(gh api "repos/$full/contents/.github/workflows/rust.yml?ref=$sync_branch" --silent 2>&1); then
+    rust=true
+  elif [[ $probe != *"Not Found"* ]]; then
+    echo "$probe" >&2
+    exit 1
+  fi
+fi
+unfilled=false
+if [ "$from_template" = true ] && { git -C "$tmp/repo" grep -qE "$placeholders" || [ -d "$tmp/repo/rust" ]; }; then
+  unfilled=true
+  check_crate_name
+  if [ "$mode" = apply ] && [ -z "$sync_branch" ] && [ -z "$description" ]; then
+    echo "a description is needed to fill in the template's placeholders" >&2
+    exit 2
+  fi
+fi
 
 check_settings
 check_security
