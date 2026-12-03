@@ -15,14 +15,6 @@ Bringing every dzong-labs repo to tsong's OpenSSF Best Practices standard (silve
 - [ ] Open good-first-issue issues on bounded-clock and Shinje, in their new projects. bounded-clock candidates: the ROADMAP's benchmark and container-platform checks, and seed corpora for the fuzz targets.
 - [ ] Sungma problem-list errors pull request: `Namespace::new` and the lang parsers fail with an error type instead of a bare `Vec`, so tests drop their formatting helpers. In progress.
 - [ ] Fill in Sungma's `test_branch_coverage80` figure from its first weekly run.
-- [ ] Once the pull requests settle, build a `dzong-labs/template` repo from the shared files, and a `new-repo.sh` that creates a repo from it and applies:
-  - squash-only merges, auto-merge, and branches deleted after merge
-  - Discussions on
-  - secret scanning and push protection
-  - immutable releases
-  - the `main` and `release tags` rulesets, with the repo-admin bypass on tags (organization rulesets need GitHub Team; the organization is on the free plan)
-  - required checks
-  - a linked project copied from Tsong's
 
 ## Optional
 
@@ -37,3 +29,4 @@ Bringing every dzong-labs repo to tsong's OpenSSF Best Practices standard (silve
 - 2026-12-02: bounded-clock #8, Shinje #3 and Sungma #272 restore the committer sign-off and drop `--clobber`; all five repositories' hook, dco.sh and DCO workflow are identical to tsong's.
 - 2026-12-02: Sungma #273 holds tests to the restriction lints, as tsong and bounded-clock do.
 - 2026-12-03: tsong #111, bounded-clock #11, Sungma #274 and Shinje #4 refuse a tag that already has a release before building or signing.
+- 2026-12-03: [dzong-labs/template](https://github.com/dzong-labs/template) holds the shared files, with an optional `rust/` layer, and [scripts/new-repo.sh](../scripts/new-repo.sh) creates a repository from it and applies the standard, or reports drift with `--check`.
