@@ -17,11 +17,36 @@ Every repository is held to the standard tsong holds for its [OpenSSF Best Pract
 
 - `docs/`: notes and policies. [todo.md](docs/todo.md) holds the open work, and [bestpractices/](docs/bestpractices/) each repository's badge answers, ready to paste in when it registers.
 - `assets/`: logos.
-- `scripts/new-repo.sh`: creates a repository from [dzong-labs/template](https://github.com/dzong-labs/template) and applies the standard: squash-only merges with auto-merge and branch deletion, Discussions and the wiki on, web commit sign-off, immutable releases, private vulnerability reporting, the `dzong-labs` code security configuration, the `main` and `release tags` rulesets, and a project copied from Tsong's. It opens a pull request that fills in the template's placeholders, `{{repo}}`, `{{Repo}}`, `{{crate}}`, `{{description}}` and `{{date}}`. `--rust` also moves the template's `rust/` layer to the root: a starter crate with tsong's lints, `rust.yml`, CodeQL for Rust, a release that adds the packaged crate, `deny.toml`, `rust-toolchain.toml` and the cargo hooks. Run again on an existing repository, it fixes drift, and a DCO hook, `dco.sh` or DCO workflow that isn't byte-identical to the template's comes back in the same kind of pull request; `--check` only reports drift. A private repository gets no rulesets, which need GitHub Team on a private repository, and no private vulnerability reporting, which GitHub offers on public repositories only. `--dry-run` prints each change instead of making it.
+- `scripts/new-repo.sh`: creates a repository that meets the standard, or checks one; see below.
 
-  ```sh
-  scripts/new-repo.sh <name> "<description>" [--rust] [--private] [--dry-run]
-  scripts/new-repo.sh --check <name> [--rust]
-  ```
+## New repositories
 
-  The required checks follow the repository's own workflows: `dco` always, `Analyze (<language>)` for each CodeQL language, and `passed` where a workflow has that gate job.
+A new repository starts from two pieces, because a GitHub template repository copies files and nothing else:
+
+- [dzong-labs/template](https://github.com/dzong-labs/template) holds the files: the license, the community files (CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, GOVERNANCE, ROADMAP), the issue and pull request templates, the DCO hook, `scripts/dco.sh`, and the DCO, CodeQL, Scorecard, Dependabot and release workflows. Its `rust/` folder is an optional layer for a Rust crate: a starter crate with tsong's lints, `rust.yml`, CodeQL for Rust, `deny.toml`, `rust-toolchain.toml` and the cargo hooks.
+- `scripts/new-repo.sh` applies what a template can't carry:
+  - repository settings: squash-only merges with auto-merge and branch deletion, Discussions and the wiki, web commit sign-off, immutable releases, and private vulnerability reporting
+  - the `dzong-labs` code security configuration
+  - the `main` ruleset, with its required checks
+  - the `release tags` ruleset
+  - a project copied from tsong's
+
+### Creating a repository
+
+```sh
+scripts/new-repo.sh <name> "<description>" [--rust] [--private] [--dry-run]
+```
+
+The script creates `dzong-labs/<name>` from the template, applies the settings, and opens a pull request that fills in the placeholders (`{{repo}}`, `{{Repo}}`, `{{crate}}`, `{{description}}` and `{{date}}`). With `--rust`, that pull request also moves the `rust/` layer to the root. Merge the pull request, then run the script again: the required checks follow the workflows on `main`, so they are added only once those workflows have merged.
+
+- **Required checks:** `dco` always, `Analyze (<language>)` for each CodeQL language, and `passed` where a workflow has that gate job.
+- **`--private`:** it skips the rulesets, which need GitHub Team on a private repository, and private vulnerability reporting, which GitHub offers on public repositories only.
+- **`--dry-run`:** it prints each change instead of making it.
+
+### Keeping a repository at the standard
+
+```sh
+scripts/new-repo.sh --check <name> [--rust]
+```
+
+`--check` reports drift from the standard and changes nothing. It also reports a DCO hook, `dco.sh` or DCO workflow that isn't byte-identical to the template's. Running the create command on an existing repository fixes the drift: settings directly, and files through a pull request.
