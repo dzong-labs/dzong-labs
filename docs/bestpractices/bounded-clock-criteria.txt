@@ -1,0 +1,406 @@
+## sites_https [Met]
+Given only https: URLs.
+
+## description_good [Met]
+https://github.com/dzong-labs/bounded-clock/blob/main/README.md
+
+## interact [Met]
+https://github.com/dzong-labs/bounded-clock/blob/main/CONTRIBUTING.md
+
+## contribution [Met]
+Non-trivial contribution file in repository: <https://github.com/dzong-labs/bounded-clock/blob/main/CONTRIBUTING.md>.
+
+## contribution_requirements [Met]
+https://github.com/dzong-labs/bounded-clock/blob/main/CONTRIBUTING.md
+
+## license_location [Met]
+Non-trivial license location file in repository: <https://github.com/dzong-labs/bounded-clock/blob/main/LICENSE>.
+
+## floss_license [Met]
+The Apache-2.0 license is approved by the Open Source Initiative (OSI).
+
+## floss_license_osi [Met]
+The Apache-2.0 license is approved by the Open Source Initiative (OSI).
+
+## documentation_basics [Met]
+The README introduces the clocks and gives a quick start, and the clock's spec, docs/specs/clock.md, describes the port, the faults, NTP and NTS, each clock and the tests each requires. https://github.com/dzong-labs/bounded-clock/blob/main/docs/specs/clock.md
+
+## documentation_interface [Met]
+The README and the clock's spec describe the public interface: the Clock port with now() and wait(), Reading and the faults, each clock and how it is built, Servers::nts, Servers::new and trusting_only, the refresher and ClockStatus. https://github.com/dzong-labs/bounded-clock/blob/main/docs/specs/clock.md
+
+## repo_public [Met]
+Repository on GitHub, which provides public git repositories with URLs.
+
+## repo_track [Met]
+Repository on GitHub, which uses git. git can track the changes, who made them, and when they were made.
+
+## repo_interim [Met]
+Every change merges to main through a pull request, so main holds the interim versions between releases; releases are tagged. https://github.com/dzong-labs/bounded-clock/releases
+
+## repo_distributed [Met]
+Repository on GitHub, which uses git. git is distributed. https://github.com/dzong-labs/bounded-clock/releases
+
+## version_unique [Met]
+releases match tag. e.g. tag v0.1.0 maps to release 0.1.0, and the release workflow refuses a tag that doesn't match the version in Cargo.toml.
+
+## version_semver [Met]
+
+
+## version_tags [Met]
+https://github.com/dzong-labs/bounded-clock/releases
+
+## release_notes [Met]
+Non-trivial release notes file in repository: <https://github.com/dzong-labs/bounded-clock/blob/main/CHANGELOG.md>. Later releases carry their notes on GitHub Releases.
+
+## release_notes_vulns [N/A]
+No publicly known run-time vulnerabilities have been reported in bounded-clock. Advisories in dependencies are tracked by cargo audit and cargo-deny in CI.
+
+## report_tracker [Met]
+https://github.com/dzong-labs/bounded-clock/issues
+
+## report_process [Met]
+Non-trivial SECURITY[.md] file found file in repository: <https://github.com/dzong-labs/bounded-clock/blob/main/SECURITY.md>. [osps_do_02_01]
+
+## report_responses [Met]
+project is not yet 2 months old
+
+## enhancement_responses [Met]
+project is not yet 2 months old
+
+## report_archive [Met]
+https://github.com/dzong-labs/bounded-clock/issues
+
+## vulnerability_report_process [Met]
+https://github.com/dzong-labs/bounded-clock/blob/main/SECURITY.md
+
+## vulnerability_report_private [Met]
+https://github.com/dzong-labs/bounded-clock/blob/main/SECURITY.md
+
+## vulnerability_report_response [Met]
+the project has never had any vulnerability reports
+
+## build [Met]
+https://github.com/dzong-labs/bounded-clock/actions
+
+## build_common_tools [Met]
+bounded-clock builds with Cargo, the standard Rust build tool: cargo build, cargo test.
+
+## build_floss_tools [Met]
+bounded-clock builds with only FLOSS tools: the Rust toolchain (rustc and Cargo, MIT/Apache-2.0) and a C compiler such as GCC or Clang for ring's C and assembly. The crate also builds on Windows, where the MSVC target may use Microsoft's compiler and linker, which aren't FLOSS, but no build needs them: Linux builds with FLOSS tools alone.
+
+## test [Met]
+The tests ship with bounded-clock under Apache-2.0: unit tests in each module, integration tests against simulated NTP servers and a local NTS server, proptest properties, and cargo-fuzz targets under fuzz/. cargo test runs them, as the README describes, and CI runs them on every pull request (.github/workflows/rust.yml), with mutation testing, coverage, and a weekly long fuzzing and property run (.github/workflows/weekly.yml). The Clock platforms workflow runs the clocks against chrony and public NTS servers weekly.
+
+## test_invocation [Met]
+cargo test, the standard Rust invocation, runs the test suite, as the README describes. https://github.com/dzong-labs/bounded-clock#development
+
+## test_most [Met]
+CI fails a pull request whose line coverage drops below 95%, measured with cargo-llvm-cov; it stands at 98.9%. Mutation testing (cargo-mutants) fails a pull request when a mutant of its changed code survives, which checks that the tests catch changed behaviour, not just reach the lines. Property tests and fuzz targets cover the input-handling paths: the NTP reply, the NTS key exchange response, NTP extension fields and NTS reply verification. The clock's spec lists the classes of test every clock requires. https://github.com/dzong-labs/bounded-clock/blob/main/docs/specs/clock.md#required-tests
+
+## test_policy [Met]
+CONTRIBUTING.md, "Tests": new behaviour comes with tests of it, a bug fix comes with a test that fails without the fix, and a pull request that adds functionality without tests won't merge. CI enforces it with a 95% line coverage floor and mutation testing of every changed line. https://github.com/dzong-labs/bounded-clock/blob/main/CONTRIBUTING.md#tests
+
+## tests_are_added [Met]
+Each major change landed with its tests in the same pull request, and CI's coverage floor and mutation testing gate every merge. For example:
+ - #1 the clock: unit tests in every module, tests/clocks.rs against simulated NTP servers, tests/nts.rs against a local NTS server, and property tests of the window, the drift measure and the servers' agreement.
+ - #3 the review's fixes: a test for each fix to cookies, resolvers, lookups and leap seconds.
+
+## tests_documented_added [Met]
+The instructions for change proposals, CONTRIBUTING.md, state it under "Tests": new behaviour comes with tests, a bug fix comes with a test that fails without the fix, and a pull request that adds functionality without tests won't merge. https://github.com/dzong-labs/bounded-clock/blob/main/CONTRIBUTING.md#tests
+
+## warnings [Met]
+CI builds with RUSTFLAGS=-D warnings, so any compiler warning fails the build, and runs clippy, Rust's linter, on all targets with warnings denied. The crate's lints deny unsafe code outside the two libc calls the Linux clock needs, and deny unwrap, expect, panic!, indexing, todo! and their kin, tests included (Cargo.toml, [lints]).
+
+## warnings_fixed [Met]
+Warnings fail the build, so main has none: CI denies every compiler and clippy warning, and a pull request with one can't merge. The few deliberate exceptions are marked in the source with #[expect] and a reason, such as the unsafe libc calls that read the kernel's clock.
+
+## warnings_strict [Met]
+Every warning is an error: CI builds, lints and documents with warnings denied. Beyond clippy's default lints, the crate turns on restriction lints most projects leave off, such as unwrap_used, expect_used, panic, indexing_slicing, todo, unimplemented, unreachable and undocumented_unsafe_blocks, in tests too, and denies unsafe_code everywhere but the two libc calls that read the kernel's clock. The crate is one package, so its [lints] table covers every target: the library, the tests, the benches and the example.
+
+## know_secure_design [Met]
+The primary developer designed bounded-clock around these principles, documented in docs/notes/assurance-case.md:
+ - Economy of mechanism: one port, Clock, and one window and wait shared by every sampling clock.
+ - Fail-safe defaults: a clock that can't bound true time faults rather than guess; a sync with fewer than three answers or no majority fails and keeps the window; a bound past 1 s faults.
+ - Complete mediation: every reply is checked against its request, every NTS reply is verified, and every answer joins the agreement before it moves a reading.
+ - Open design: security rests on TLS and the keys it agrees, never on secrecy of the code.
+ - Separation of privilege: moving a reading needs a majority of servers, so one compromised server, operator or network path isn't enough.
+ - Least privilege: an unauthenticated Kiss-o'-Death can only slow a server's polling, within limits; CI workflow tokens are read-only by default.
+ - Least common mechanism: each server has its own NTS association, cookies and schedule, and each address its own request and identifier.
+ - Psychological acceptability: faults are typed values with plain messages, and a production server list is built with one call, Servers::nts.
+ - Limited attack surface: the crate serves nothing; it opens sockets only for its own queries and key exchanges.
+ - Allowlist input validation: only known NTS records and extension fields, an unknown critical record refused; only NTPv4 with AES-SIV agreed; replies of the right length and mode only.
+
+## know_common_errors [Met]
+- Forged or altered time (CWE-345): NTS authentication with AES-SIV, replies must echo the request's identifier or origin time, and the majority outvotes a lying server.
+- Improper certificate validation (CWE-295): rustls checks each key exchange server against Mozilla's roots or a private root, with no option to turn it off; a test refuses a server under another root.
+- Spoofed Kiss-o'-Death: holds capped at 1024 s, raised polls halved back, and held servers asked when fewer than three are askable; an NTSN kiss counts only when it echoes the request's identifier.
+- Resource exhaustion (CWE-400, CWE-770): key exchange responses capped at 64 KiB, at most eight cookies, deadlines on every query and key exchange, at most three lookup threads a name.
+- Crashes from malformed input (CWE-20, CWE-248): panics and indexing denied by lint, tests included, and the parsers fuzzed.
+- Integer overflow in time arithmetic (CWE-190): saturating arithmetic on u64 nanoseconds and i128 intermediates, with saturation tests and properties.
+- Memory-safety errors (CWE-787, CWE-416): safe Rust except two documented libc calls.
+- Weak randomness (CWE-330): unique identifiers and nonces from the operating system's CSPRNG.
+- Vulnerable dependencies (CWE-1104): cargo audit of both lockfiles, cargo-deny, Dependabot and SHA-pinned actions.
+
+## crypto_published [Met]
+bounded-clock uses only published, expert-reviewed cryptography, from established libraries: Network Time Security (RFC 8915), with its key exchange over TLS 1.3 (RFC 8446) through rustls and ring, keys derived with the TLS exporter (RFC 5705, RFC 8446 section 7.5), and NTP packets authenticated with AEAD_AES_SIV_CMAC_256 (RFC 5297) through the RustCrypto aes-siv crate. It implements no cryptographic primitive of its own.
+
+## crypto_call [Met]
+bounded-clock calls dedicated cryptographic libraries for every cryptographic function and re-implements none: rustls on ring for TLS 1.3, certificate verification and key export, aes-siv for AES-SIV sealing and opening, and getrandom for random bytes. It implements NTS's message framing, RFC 8915's records and extension fields, around those calls, because no reviewed Rust NTS client can be used as a library (docs/notes/clock-work-left.md); those parsers are fuzzed.
+
+## crypto_floss [Met]
+All of bounded-clock's cryptography comes from FLOSS libraries: rustls (Apache-2.0, MIT, ISC), ring (Apache-2.0 and ISC), aes-siv (Apache-2.0, MIT) and getrandom (Apache-2.0, MIT). cargo-deny in CI refuses any dependency without an approved open source license.
+
+## crypto_keylength [Met]
+bounded-clock's cryptography meets the NIST 2030 minimums, and no configuration enables smaller keys. NTS packets are authenticated with AES-SIV-CMAC-256, which uses two 128-bit AES keys. TLS is rustls, which supports only TLS 1.3 here, with AEAD cipher suites of 128 bits or more and X25519 or NIST P-256 and P-384 key exchange; its certificate verification refuses RSA keys under 2048 bits.
+
+## crypto_working [Met]
+bounded-clock's security mechanisms use no broken algorithms or inappropriate modes: TLS 1.3 only, with AEAD ciphers (AES-GCM and ChaCha20-Poly1305), and AES-SIV for NTS, a nonce-misuse-resistant AEAD, with a fresh random nonce for every request. There is no MD5, SHA-1, RC4, DES or ECB. Plain NTP, which a service can choose with Servers::new, is unauthenticated rather than weakly authenticated.
+
+## crypto_pfs [Met]
+Every key agreement bounded-clock takes part in has perfect forward secrecy: the NTS key exchange is TLS 1.3, whose key exchange is always ephemeral (EC)DHE, and the NTS keys are exported from that session.
+
+## crypto_password_storage [N/A]
+bounded-clock stores no passwords and authenticates no users.
+
+## crypto_random [Met]
+bounded-clock generates no long-term keys. Every random value it creates comes from the operating system's CSPRNG: NTS unique identifiers and AES-SIV nonces from getrandom, and TLS randomness inside rustls and ring. It uses no general-purpose random number generator for any security purpose.
+
+## delivery_mitm [Met]
+Distribution channels use HTTPS exclusively. [osps_br_03_02]
+
+## delivery_unsigned [Met]
+bounded-clock doesn't publish or fetch hashes over plain http. Its source and releases are delivered only over https, from GitHub, and each release's package and SHA256SUMS carry a Sigstore attestation. Its build fetches over https, and the one hash it relies on, Cargo.lock's checksum for every crate, comes from the crates.io index over https. Its CI pins every action to a full commit SHA, and Cargo verifies each crate against Cargo.lock.
+
+## vulnerabilities_fixed_60_days [Met]
+bounded-clock has no publicly known vulnerabilities, fixed or unfixed. cargo audit runs in CI and in the pre-push hook and fails on any RustSec advisory against a dependency, in the main lockfile and the fuzz crate's, and Dependabot proposes updates. The fuzz crate's lockfile, which ships nothing, carried advisories for rustls-webpki, webpki-roots and ctutils until the pull request that added its audit updated it.
+
+## vulnerabilities_critical_fixed [Met]
+SECURITY.md commits to confirming a report within 14 days, releasing a fix for a confirmed critical flaw within 7 days of confirming it, ahead of all other work, and for any flaw rated medium or higher within 60 days. Every change ships through the same CI pipeline, so a fix can be released as soon as it merges. No vulnerability has been reported so far.
+
+## static_analysis [Met]
+CodeQL analyzes the Rust code on every pull request that changes it, on every push to main and weekly, and analyzes the GitHub Actions workflows on every commit. A release is cut from main, so its code has passed CodeQL. Clippy, which goes well beyond compiler warnings, runs with warnings denied and extra restriction lints. cargo-deny and cargo audit analyze the dependency graph, and OpenSSF Scorecard checks the repository weekly.
+
+## static_analysis_common_vulnerabilities [Met]
+CodeQL is built to find vulnerabilities. Its Rust queries cover common classes such as cleartext logging of sensitive data, hard-coded cryptographic values and weak cryptography, and its Actions queries cover workflow injection and excessive permissions.
+
+## static_analysis_fixed [Met]
+Static analysis findings are fixed before the change merges: CodeQL runs on every pull request as a required check, and no CodeQL alert has been open on main.
+
+## static_analysis_often [Met]
+Static analysis runs on every commit. CodeQL analyzes the GitHub Actions workflows on every pull request and every push to main, and analyzes the Rust code on every one that changes Rust files, plus weekly. Clippy runs on every pull request that changes Rust code. A commit that changes no Rust code can't change the Rust analysis's result.
+
+## dynamic_analysis [Met]
+bounded-clock is fuzzed with cargo-fuzz (libFuzzer with AddressSanitizer). Four targets cover the parsers that read hostile input: the NTP reply, the NTS key exchange response, NTP extension fields, and NTS reply verification, including the cookies behind the authenticator. Every pull request fuzzes each target for 30 seconds, and a weekly workflow fuzzes each for ten minutes. proptest also runs generated inputs against the window, the drift measure, the NTP reply parser and the servers' agreement: 256 cases per property on every pull request and 100,000 weekly. A release is cut from main, so its code has passed both.
+
+## dynamic_analysis_unsafe [Met]
+bounded-clock is safe Rust except two libc calls on Linux, adjtimex and clock_gettime, each passing a zeroed struct for the kernel to fill; the crate's lints deny unsafe everywhere else, and each call carries a SAFETY comment. The tests run both calls in CI on every pull request. Fuzzing runs under AddressSanitizer, which also covers the C and assembly in ring along the paths the fuzz targets reach.
+
+## dynamic_analysis_enable_assertions [Met]
+The fuzz targets assert the parsers' invariants: a key exchange response or a reply leaves at most eight cookies, and the extension fields found account for every byte. Fuzzing builds with debug assertions and overflow checks (scripts/fuzz.sh), and the property tests assert that every reading contains a modeled true time, that the agreement keeps a range inside every agreeing server's and doesn't depend on their order, and that NTP time conversions round-trip. Input failures stay ordinary errors. https://github.com/dzong-labs/bounded-clock/blob/main/scripts/fuzz.sh
+
+## dynamic_analysis_fixed [Met]
+Fuzzing and property testing have found no vulnerabilities so far. A finding fails CI: a crash or broken invariant in a pull request's fuzz run, or a failing property, blocks the merge until it's fixed, and a crash in the weekly run keeps its input as an artifact for reproduction. A confirmed vulnerability is fixed within SECURITY.md's timelines: 7 days for critical, 60 for medium or higher.
+
+## crypto_weaknesses [Met]
+bounded-clock's security doesn't depend on algorithms with known serious weaknesses: TLS 1.3 with AEAD ciphers, and AES-SIV for NTS. It uses no SHA-1, no CBC mode and no SSH.
+
+## test_continuous_integration [Met]
+Every change reaches main through a pull request. GitHub Actions runs formatting, clippy, the tests in two profiles, coverage, cargo audit, cargo-deny, fuzzing, mutation testing, CodeQL and a DCO check on each, and the required checks must pass before it merges. https://github.com/dzong-labs/bounded-clock/blob/main/.github/workflows/rust.yml
+
+## discussion [Met]
+GitHub supports discussions on issues and pull requests, and the repository has GitHub Discussions on.
+
+## no_leaked_credentials [Met]
+The repository holds no credentials. The NTS tests generate their certificates and keys at run time with rcgen, and the fuzz targets' keys are fixed test bytes that protect nothing. GitHub secret scanning and push protection are enabled, and a search of the full history finds no private key, token or credential file.
+
+## english [Met]
+github issues and discussions
+
+## hardening [Met]
+bounded-clock is safe Rust except two documented libc calls, so the compiler rules out undefined behavior such as buffer overflows and use-after-free in the rest, and lints deny panics, unwrap and unchecked indexing. Time arithmetic saturates rather than wraps, and fuzzing runs with overflow checks and AddressSanitizer. Its TLS is TLS 1.3 only, and its server list refuses an invalid host name before any lookup. As a library, it is linked into a service's binary, which takes that binary's own hardening flags. https://github.com/dzong-labs/bounded-clock/blob/main/Cargo.toml
+
+## crypto_used_network [Met]
+bounded-clock supports secure protocols for all of its network communication: Network Time Security, whose key exchange is TLS 1.3 and whose NTP packets are authenticated with AES-SIV. Plain NTP is used only when the calling service builds its server list with Servers::new rather than Servers::nts, and the docs say a production list is all NTS. https://github.com/dzong-labs/bounded-clock/blob/main/docs/specs/clock.md#nts
+
+## crypto_tls12 [Met]
+bounded-clock's TLS is rustls, configured for TLS 1.3 only.
+
+## crypto_certificate_verification [Met]
+rustls verifies every NTS key exchange server's certificate against Mozilla's roots, from webpki-roots, or against the private root a service gives with trusting_only, and bounded-clock has no option to turn verification off.
+
+## crypto_verification_private [Met]
+rustls completes the TLS handshake, certificate verification included, before bounded-clock's key exchange request is sent.
+
+## hardened_site [Met]
+The project site, repository and downloads are all on GitHub, https://github.com/dzong-labs/bounded-clock, which serves Strict-Transport-Security with preload, a restrictive Content-Security-Policy, X-Frame-Options: deny and X-Content-Type-Options: nosniff.
+
+## installation_common [Met]
+bounded-clock is a library installed the standard Cargo way: a dependency on a release's tag in Cargo.toml, added with cargo add --git https://github.com/dzong-labs/bounded-clock --tag v0.1.0 and removed with cargo remove bounded-clock. The README's Quick start shows it. https://github.com/dzong-labs/bounded-clock#quick-start
+
+## build_reproducible [Met]
+scripts/reproducible.sh packages the crate twice, from two clones of the commit in different directories, and fails unless the two .crate files are identical bit for bit; the weekly workflow runs it, and releases are packaged by the same script, scripts/package.sh. https://github.com/dzong-labs/bounded-clock/blob/main/scripts/reproducible.sh
+
+## dco [Met]
+Every commit must be signed off under the Developer Certificate of Origin, as CONTRIBUTING.md states; a DCO check on every pull request fails any commit without its author's Signed-off-by, and the repository's prepare-commit-msg hook adds it. https://github.com/dzong-labs/bounded-clock/blob/main/CONTRIBUTING.md#license
+
+## governance [Met]
+GOVERNANCE.md documents the governance model: one maintainer decides, giving reasons in the issue; designs are agreed in issues before code; every change merges through a pull request that passes CI. https://github.com/dzong-labs/bounded-clock/blob/main/GOVERNANCE.md
+
+## code_of_conduct [Met]
+bounded-clock has a code of conduct in CODE_OF_CONDUCT.md at the repository root, linked from CONTRIBUTING.md. https://github.com/dzong-labs/bounded-clock/blob/main/CODE_OF_CONDUCT.md
+
+## roles_responsibilities [Met]
+GOVERNANCE.md names the roles, maintainer and contributor, who holds each, and the maintainer's duties: reviewing and merging, the roadmap, triage, vulnerability handling, the code of conduct and releases. https://github.com/dzong-labs/bounded-clock/blob/main/GOVERNANCE.md#roles
+
+## access_continuity [Unmet]
+The repository belongs to the dzong-labs GitHub organization, whose only owner is the maintainer, and GitHub's successor settings cover only repositories a personal account owns. Nothing depends on a key only the maintainer holds, and everything is public in the repository, so anyone can fork it. Met once a second person owns the organization. https://github.com/dzong-labs/bounded-clock/blob/main/GOVERNANCE.md#continuity
+
+## bus_factor [Unmet]
+bounded-clock has one maintainer. GOVERNANCE.md describes how a contributor can become a second maintainer.
+
+## documentation_roadmap [Met]
+ROADMAP.md lists the open items as the plan for the next year, in order, and a Not planned section lists what bounded-clock won't do. https://github.com/dzong-labs/bounded-clock/blob/main/ROADMAP.md
+
+## documentation_architecture [Met]
+ARCHITECTURE.md describes the port, the clocks and where their bounds come from, the time sources, the modules, the threads and blocking, and the design decisions. https://github.com/dzong-labs/bounded-clock/blob/main/ARCHITECTURE.md
+
+## documentation_security [Met]
+SECURITY.md says what to report and how reports are handled, and the threat model says what each input may control and what the clock guarantees: a reading contains true time or the clock faults, an NTS reply that doesn't verify is never used, a majority outvotes a lying server, and resources are bounded. https://github.com/dzong-labs/bounded-clock/blob/main/docs/notes/threat-model.md
+
+## documentation_quick_start [Met]
+The README's Quick start adds the crate as a dependency, and runs the watch example, which syncs from public NTS servers and prints readings. https://github.com/dzong-labs/bounded-clock#quick-start
+
+## documentation_current [Met]
+Documentation changes in the same pull request as the behaviour it describes, and the README, the clock's spec and the notes are updated with each change, as the pull request history shows.
+
+## documentation_achievements [Met]
+The README's first lines link the OpenSSF Best Practices badge and the OpenSSF Scorecard. https://github.com/dzong-labs/bounded-clock/blob/main/README.md
+
+## accessibility_best_practices [Met]
+bounded-clock is a library with plain-text error messages and no graphical interface; its example prints plain text. ACCESSIBILITY.md sets out its practices and how to report a barrier. The project site is GitHub, which follows accessibility practices. https://github.com/dzong-labs/bounded-clock/blob/main/ACCESSIBILITY.md
+
+## internationalization [N/A]
+bounded-clock has no user interface to localize: it is a library that returns typed errors and faults, which a service can present in any language; their English messages are for logs.
+
+## sites_password_security [N/A]
+The project sites are GitHub and bestpractices.dev; the project stores no passwords.
+
+## maintenance_or_update [Met]
+Before 1.0 only the latest release gets fixes, and the README's Upgrading section gives the upgrade path: read the release notes, change the tag and run cargo update, then build and run the tests; a change to what a reading or a fault means is in the release notes and the spec. https://github.com/dzong-labs/bounded-clock#upgrading
+
+## vulnerability_report_credit [N/A]
+No vulnerability reports have been resolved. SECURITY.md promises credit in the advisory unless the reporter prefers not to be named.
+
+## vulnerability_response_process [Met]
+SECURITY.md documents private reporting through GitHub, a reply within 14 days, fixes within 7 days for critical and 60 days for medium or higher, and an advisory and CVE for each confirmed flaw. https://github.com/dzong-labs/bounded-clock/blob/main/SECURITY.md
+
+## coding_standards [Met]
+The Rust standard style, enforced by rustfmt, and clippy's lints with warnings denied plus the crate's restriction lints; CONTRIBUTING.md requires both. https://github.com/dzong-labs/bounded-clock/blob/main/CONTRIBUTING.md
+
+## coding_standards_enforced [Met]
+CI fails a pull request that rustfmt would change or that clippy warns on, and the pre-commit hook runs both locally.
+
+## build_standard_variables [Met]
+Cargo honors RUSTFLAGS and passes CC, CFLAGS and the related variables to the cc build of ring, the one native dependency.
+
+## build_preserve_debug [Met]
+Cargo profiles control debug information; nothing strips it unless the profile asks.
+
+## build_non_recursive [Met]
+Cargo builds the crate from one dependency graph, not by recursing into subdirectories.
+
+## build_repeatable [Met]
+scripts/reproducible.sh packages the crate twice, from two clones of the commit in different directories, and fails unless the two packages are identical bit for bit. The weekly workflow runs it. https://github.com/dzong-labs/bounded-clock/blob/main/scripts/reproducible.sh
+
+## installation_standard_variables [Met]
+bounded-clock is installed as a Cargo dependency, and Cargo honors CARGO_HOME for where it fetches the source and CARGO_TARGET_DIR and --target-dir for where it writes the build.
+
+## installation_development_quick [Met]
+Clone the repository and run cargo test: rust-toolchain.toml installs the toolchain with clippy and rustfmt, and the tests need nothing else. The README's Development section describes it.
+
+## external_dependencies [Met]
+Cargo.toml lists every dependency and Cargo.lock pins each version and checksum, both machine-readable. https://github.com/dzong-labs/bounded-clock/blob/main/Cargo.toml
+
+## dependency_monitoring [Met]
+cargo audit runs in CI and the pre-push hook and fails on any RustSec advisory, for the main and the fuzz lockfiles; cargo-deny checks sources and licenses; Dependabot proposes updates and security fixes for both lockfiles and the actions; Scorecard checks for known vulnerabilities weekly.
+
+## updateable_reused_components [Met]
+Every reused component is a Cargo dependency, updated by changing Cargo.toml or running cargo update; no code is vendored.
+
+## interfaces_current [Met]
+Dependencies are kept current by Dependabot, the build denies warnings, which include uses of deprecated APIs, and clippy flags obsolete patterns.
+
+## automated_integration_testing [Met]
+Every pull request and every push to main runs the full test suite in GitHub Actions, which reports success or failure as a required check.
+
+## regression_tests_added50 [Met]
+CONTRIBUTING.md requires every bug fix to come with a test that fails without the fix, and the fixes in the pull request history do. https://github.com/dzong-labs/bounded-clock/blob/main/CONTRIBUTING.md#tests
+
+## test_statement_coverage80 [Met]
+CI fails a pull request whose line coverage falls below 95%, measured with cargo-llvm-cov.
+
+## test_policy_mandated [Met]
+CONTRIBUTING.md: new behaviour comes with tests of it, and a pull request that adds functionality without tests won't merge. https://github.com/dzong-labs/bounded-clock/blob/main/CONTRIBUTING.md#tests
+
+## implement_secure_design [Met]
+bounded-clock faults rather than give a reading it can't bound, needs a majority of servers to move a reading, verifies every NTS reply, caps every size, deadline and thread count an attacker could push, and uses allowlists for records and algorithms; the threat model sets out the trust boundaries. https://github.com/dzong-labs/bounded-clock/blob/main/docs/notes/threat-model.md
+
+## input_validation [Met]
+Every untrusted input is checked before use: an NTP reply's length, mode, stratum, leap indicator and origin; an NTS reply's identifier and authenticator; the key exchange's record types, sizes and agreed protocol and algorithm; and each host name before any lookup.
+
+## crypto_algorithm_agility [Unmet]
+TLS 1.3 through rustls negotiates among several cipher suites and key exchanges. NTS packets use one AEAD, AES-SIV-CMAC-256, RFC 8915's mandatory algorithm: the key exchange negotiates the algorithm, but bounded-clock offers only that one, so switching from it needs a release. Offering a second AEAD, such as AES-128-GCM-SIV, would meet this.
+
+## crypto_credential_agility [N/A]
+bounded-clock stores no credentials or private keys: NTS keys are exported from each key exchange and held only in memory, and cookies are replaced with every reply. The one trust input, a private root for trusting_only, is passed in by the service, which keeps it wherever it likes.
+
+## signed_releases [Met]
+Every release is packaged and signed by the release workflow: the .crate package and SHA256SUMS each carry a GitHub artifact attestation, a keyless Sigstore signature tied to the workflow and commit, and the signed bundle is attached to the release. SECURITY.md says how to verify them with gh attestation verify, checked against GitHub's public Sigstore trust root. https://github.com/dzong-labs/bounded-clock/blob/main/SECURITY.md#verifying-a-release
+
+## version_tags_signed [Met]
+Release tags are signed by the maintainer with git tag -s and show as Verified on GitHub. A tag ruleset lets only admins create, move or delete v* tags. https://github.com/dzong-labs/bounded-clock/blob/main/docs/notes/releases.md
+
+## contributors_unassociated [Unmet]
+bounded-clock has one human contributor so far.
+
+## copyright_per_file [Unmet]
+Not yet: no source file carries a copyright line.
+
+## license_per_file [Unmet]
+Not yet: no source file carries an SPDX-License-Identifier line.
+
+## small_tasks [Unmet]
+No small tasks are open yet; the good first issue label is ready for them. https://github.com/dzong-labs/bounded-clock/labels/good%20first%20issue
+
+## require_2FA [Met]
+GitHub requires 2FA as of March 2023. [osps_ac_01_01]
+
+## secure_2FA [Met]
+The maintainer's second factor is a passkey, a public-key credential bound to github.com, which a phishing site cannot replay; no SMS factor is used
+
+## code_review_standards [Met]
+CONTRIBUTING.md lists what every pull request must pass to merge: formatting, lints with restriction lints, docs, tests in two profiles, 95% line coverage, mutation testing of changed lines, cargo audit, cargo-deny, fuzzing, CodeQL and a DCO sign-off. GOVERNANCE.md says the maintainer reviews and decides each pull request and gives reasons. https://github.com/dzong-labs/bounded-clock/blob/main/CONTRIBUTING.md#what-a-pull-request-needs
+
+## two_person_review [Met]
+Changes are pair-programmed: the maintainer and an AI coding assistant (Claude) discuss the problem and agree the design, the assistant writes the code, and the maintainer, a person other than the code's author, reviews every change before it merges. Each pull request also gets automated code and security review, and must pass the required CI checks. https://github.com/dzong-labs/bounded-clock/pulls?q=is%3Apr+is%3Amerged
+
+## test_statement_coverage90 [Met]
+CI fails a pull request whose line coverage falls below 95%, measured with cargo-llvm-cov.
+
+## test_branch_coverage80 [Met]
+The test suite covers 84.9% of branches (218 branches, 33 missed), measured with cargo llvm-cov --branch on the pinned nightly toolchain, a FLOSS tool; the weekly workflow measures it again and shows it in the run's summary. https://github.com/dzong-labs/bounded-clock/blob/main/.github/workflows/weekly.yml
+
+## security_review [Met]
+Every change is security-reviewed before it merges, and the assurance case reviews the whole crate against its security requirements and trust boundaries, with the evidence for each. https://github.com/dzong-labs/bounded-clock/blob/main/docs/notes/assurance-case.md
+
+## assurance_case [Met]
+docs/notes/assurance-case.md states the clock's security requirements, rests them on the threat model and its trust boundaries, argues how each secure design principle applies, and lists common weaknesses by CWE with the countermeasure and the test or CI evidence for each. https://github.com/dzong-labs/bounded-clock/blob/main/docs/notes/assurance-case.md
+
+## achieve_passing [Met]
+
+
+## achieve_silver [Met]
+
+
+## maintained [Met]
+https://github.com/dzong-labs/bounded-clock/commits/main/

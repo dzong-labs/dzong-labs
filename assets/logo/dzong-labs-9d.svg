@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 500 500">
+<style>@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&amp;display=swap');</style>
+<rect width="500" height="500" fill="#1C1917"/>
+<g transform="translate(50 69)">
+<g transform="translate(50 -49.5) scale(0.75)"><path d="M200 116 V90" stroke="#B8892B" stroke-width="10" stroke-linecap="round"/><circle cx="200" cy="78" r="12" fill="#B8892B"/><polygon points="64,116 336,116 320,148 80,148" fill="#F5F0E6"/><polygon points="110,162 290,162 294,200 106,200" fill="#8E2A1E"/><polygon points="105,214 295,214 318,336 82,336" fill="#F5F0E6"/><polygon points="182,336 186,276 214,276 218,336" fill="#1C1917"/></g>
+<text x="0" y="302" textLength="400" lengthAdjust="spacingAndGlyphs" fill="#F5F0E6" style="font-family: Archivo, sans-serif; font-weight: 800; font-stretch: 112%; font-size: 100px">DZONG</text>
+<text x="2" y="356" textLength="396" lengthAdjust="spacing" fill="#F5F0E6" style="font-family: Archivo, sans-serif; font-weight: 500; font-stretch: 125%; font-size: 42px">LABS</text>
+</g>
+</svg>

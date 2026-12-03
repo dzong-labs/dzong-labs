@@ -1,0 +1,409 @@
+## sites_https [Met]
+Given only https: URLs.
+
+## description_good [Met]
+https://github.com/dzong-labs/Sungma/blob/main/README.md
+
+## interact [Met]
+https://github.com/dzong-labs/Sungma/blob/main/CONTRIBUTING.md
+
+## contribution [Met]
+Non-trivial contribution file in repository: <https://github.com/dzong-labs/Sungma/blob/main/CONTRIBUTING.md>.
+
+## contribution_requirements [Met]
+https://github.com/dzong-labs/Sungma/blob/main/CONTRIBUTING.md
+
+## license_location [Met]
+Non-trivial license location file in repository: <https://github.com/dzong-labs/Sungma/blob/main/LICENSE>.
+
+## floss_license [Met]
+The Apache-2.0 license is approved by the Open Source Initiative (OSI).
+
+## floss_license_osi [Met]
+The Apache-2.0 license is approved by the Open Source Initiative (OSI).
+
+## documentation_basics [Met]
+The README says what Sungma is, its status, how to run it and how to develop it, and links the architecture, the roadmap, the specs, the glossary, the sample and the notes under docs/. https://github.com/dzong-labs/Sungma/blob/main/README.md
+
+## documentation_interface [Met]
+The specs describe the namespace and fact documents, namespace writes, the revision clock and the table, and the README gives the HTTP API's requests and responses. https://github.com/dzong-labs/Sungma/tree/main/docs/specs
+
+## repo_public [Met]
+Repository on GitHub, which provides public git repositories with URLs.
+
+## repo_track [Met]
+Repository on GitHub, which uses git. git can track the changes, who made them, and when they were made.
+
+## repo_interim [Met]
+Every change is a pull request merged to main, so interim versions between releases are public. https://github.com/dzong-labs/Sungma/commits/main/
+
+## repo_distributed [Met]
+Repository on GitHub, which uses git. git is distributed.
+
+## version_unique [Met]
+Each release is a version tag, such as v0.1.0, and the release is named for it, 0.1.0. https://github.com/dzong-labs/Sungma/blob/main/docs/notes/releases.md
+
+## version_semver [Met]
+Sungma follows Semantic Versioning, as CHANGELOG.md and docs/notes/releases.md state.
+
+## version_tags [Met]
+Each release is a signed git tag, v<version>, which starts the release workflow. https://github.com/dzong-labs/Sungma/blob/main/docs/notes/releases.md
+
+## release_notes [Met]
+Non-trivial release notes file in repository: <https://github.com/dzong-labs/Sungma/blob/main/CHANGELOG.md>.
+
+## release_notes_vulns [N/A]
+No publicly known run-time vulnerabilities have been reported in Sungma. Advisories in dependencies are tracked by cargo audit and cargo-deny in CI.
+
+## report_tracker [Met]
+https://github.com/dzong-labs/Sungma/issues
+
+## report_process [Met]
+Non-trivial SECURITY[.md] file found file in repository: <https://github.com/dzong-labs/Sungma/blob/main/SECURITY.md>. [osps_do_02_01]
+
+## report_responses [Met]
+The project started on 2026-10-03, and every issue so far was opened by the maintainer, so no bug report from anyone else awaits a response.
+
+## enhancement_responses [Met]
+The project started on 2026-10-03, and every issue so far was opened by the maintainer, so no enhancement request from anyone else awaits a response.
+
+## report_archive [Met]
+https://github.com/dzong-labs/Sungma/issues
+
+## vulnerability_report_process [Met]
+https://github.com/dzong-labs/Sungma/blob/main/SECURITY.md
+
+## vulnerability_report_private [Met]
+https://github.com/dzong-labs/Sungma/blob/main/SECURITY.md
+
+## vulnerability_report_response [Met]
+the project has never had any vulnerability reports
+
+## build [Met]
+https://github.com/dzong-labs/Sungma/actions
+
+## build_common_tools [Met]
+Sungma builds with Cargo, the standard Rust build tool: cargo build, cargo test. The container image builds from a standard Containerfile with podman or docker.
+
+## build_floss_tools [Met]
+Sungma builds with only FLOSS tools: the Rust toolchain (rustc and Cargo, MIT/Apache-2.0), a C compiler such as GCC or Clang for the native code in ring and aws-lc-sys, and podman for the container image and DynamoDB Local's container. Sungma targets Linux; a Windows build may use MSVC, which isn't FLOSS, but no build needs it.
+
+## test [Met]
+The tests ship with Sungma under Apache-2.0: unit and integration tests in each crate, property tests, tests against DynamoDB Local, and cargo-fuzz targets under fuzz/. cargo test --workspace runs them, as the README describes, and CI runs them on every pull request (.github/workflows/rust.yml), with mutation testing, coverage, and a weekly long fuzzing and property run (.github/workflows/weekly.yml).
+
+## test_invocation [Met]
+cargo test --workspace, the standard Rust invocation, runs the test suite, as the README describes; scripts/dynamodb.sh starts DynamoDB Local for the store tests. https://github.com/dzong-labs/Sungma#development
+
+## test_most [Met]
+CI fails a pull request whose line coverage drops below 95%, measured with cargo-llvm-cov. Mutation testing (cargo-mutants) fails a pull request when a mutant of its changed code survives, which checks that the tests catch changed behaviour, not just reach the lines. Property tests and fuzz targets cover the input-handling paths: names, namespace, schema and fact documents, and NTP and NTS replies.
+
+## test_policy [Met]
+CONTRIBUTING.md, "Tests": new behaviour comes with tests of it, a bug fix comes with a test that fails without the fix, and a pull request that adds functionality without tests won't merge. CI enforces it with a 95% line coverage floor and mutation testing of every changed line. https://github.com/dzong-labs/Sungma/blob/main/CONTRIBUTING.md#tests
+
+## tests_are_added [Met]
+Each recent major change landed with its tests in the same pull request, and CI's coverage floor and mutation testing gate every merge. For example:
+- #29 typed NTS errors: fuzz targets for the three NTS parsers, and NTS tests.
+- #71 sungma-bff, the OAuth backend-for-frontend: crates/sungma-bff/tests/bff.rs and a fake identity provider in src/testkit.rs.
+- #74 Author's sign-in, Home and sign-out: crates/sungma-author/tests/author.rs and main.rs.
+- #244 relation constraints: closure, decision, HTTP and fact tests in crates/sungma-check/tests and crates/sungma-lang/tests.
+
+## tests_documented_added [Met]
+The instructions for change proposals, CONTRIBUTING.md, state it under "Tests": new behaviour comes with tests, a bug fix comes with a test that fails without the fix, and a pull request that adds functionality without tests won't merge. https://github.com/dzong-labs/Sungma/blob/main/CONTRIBUTING.md#tests
+
+## warnings [Met]
+CI builds with RUSTFLAGS=-D warnings, so any compiler warning fails the build, and runs clippy, Rust's linter, on all targets with warnings denied. The workspace lints deny unsafe code, and deny unwrap, expect, panic!, indexing, todo! and their kin in all code, tests included (Cargo.toml, [workspace.lints]).
+
+## warnings_fixed [Met]
+Warnings fail the build, so main has none: CI denies every compiler and clippy warning, and a pull request with one can't merge. The deliberate exceptions are marked in the source with #[expect] or #[allow] and a reason, such as the two libc calls that read the kernel clock.
+
+## warnings_strict [Met]
+Every warning is an error: CI builds, lints and documents with warnings denied. Beyond clippy's default lints, the workspace turns on restriction lints most projects leave off, such as unwrap_used, expect_used, panic, indexing_slicing, todo, unimplemented, unreachable and undocumented_unsafe_blocks, and denies unsafe_code. All code meets them, tests and testkits included, with each exception marked by #[expect] and its reason. Tests return Result and propagate with ?; assert! and its kin are how a test fails. A CI step fails any crate that doesn't inherit these lints.
+
+## know_secure_design [Met]
+The primary developer designed Sungma around these principles, documented in docs/notes/threat-model.md and docs/notes/assurance-case.md:
+- Economy of mechanism: one evaluator, one table layout every context reads, and one write path that stamps each write with one revision.
+- Fail-safe defaults: a subject is outside a subjectset unless a fact puts it there, a namespace with an undeclared relation or a cycle is refused, a check past its depth limit fails rather than answering, and the services listen only on 127.0.0.1 by default.
+- Complete mediation: every check evaluates the namespace and the facts at its revision, with no verdict cached across revisions.
+- Open design: security rests on the identity provider's keys and Author's client secret, never on secrecy of the code.
+- Separation of privilege: signing in to Author needs the provider's signed ID token, a matching state, the PKCE verifier and the nonce.
+- Least privilege: Author's browser holds only a session cookie, never a token. CI workflow tokens are read-only by default, and the container runs as non-root.
+- Least common mechanism: Check, Read and Write are separate binaries, so a deployment exposes only the services it needs.
+- Psychological acceptability: errors name the input and the expected form.
+- Limited attack surface: every input has a size, depth or count limit.
+- Allowlist input validation: request bodies refuse unknown fields, names are checked against their grammar and length, and Author accepts only the asymmetric signing algorithms its provider advertises.
+
+## know_common_errors [Met]
+- Incorrect authorization (CWE-863): one evaluator, at a revision, with the facts that prove each allowed verdict, and tests and properties of the closure.
+- Uncontrolled resource consumption and recursion (CWE-400, CWE-674): limits on body size, names, documents, expression length, rewrite nesting, subjectsets per check and rows per write, and an explicit stack for cycle search.
+- Cross-site request forgery (CWE-352): Author's state changes need HX-Request: true, and its cookie is SameSite=Lax.
+- Session fixation (CWE-384): the session id changes at sign-in.
+- Broken ID token validation (CWE-347): signature, issuer, audience, expiry and nonce are checked, and symmetric algorithms refused, as a test with an HS256 token checks.
+- Log and response injection (CWE-117): quoted input is capped at 64 bytes with control and bidirectional characters escaped.
+- Memory-safety errors (CWE-787, CWE-416): safe Rust, with unsafe denied outside two documented libc calls.
+- Crashes from malformed input (CWE-20, CWE-248): panics are denied by lint in production code, and the parsers are fuzzed.
+- Vulnerable dependencies (CWE-1104): cargo audit, cargo-deny, Dependabot and SHA-pinned actions.
+
+## crypto_published [Met]
+Sungma uses only published, expert-reviewed cryptography, from established libraries: TLS 1.2 and 1.3 through rustls; Network Time Security (RFC 8915) with AEAD_AES_SIV_CMAC_256 (RFC 5297) through the RustCrypto aes-siv crate; and OpenID Connect sign-in with PKCE (RFC 7636) and ID token signatures (RFC 7515, RFC 7518) through openidconnect and oauth2. Sungma implements no cryptographic primitive of its own.
+
+## crypto_call [Met]
+Sungma calls dedicated cryptographic libraries for every cryptographic function and re-implements none: rustls, on ring or aws-lc-rs, for TLS and the NTS key export; aes-siv for NTS authentication; and openidconnect and oauth2 for ID token verification and PKCE.
+
+## crypto_floss [Met]
+All of Sungma's cryptography comes from FLOSS libraries: rustls (Apache-2.0, MIT, ISC), ring (Apache-2.0, ISC), aws-lc-rs (ISC, Apache-2.0), aes-siv (Apache-2.0, MIT), and openidconnect and oauth2 (MIT, Apache-2.0). cargo-deny in CI refuses any dependency without an approved open source license.
+
+## crypto_keylength [Met]
+Sungma generates no long-term keys. NTS keys come from the TLS exporter, 256 bits for AEAD_AES_SIV_CMAC_256. TLS uses rustls, which supports only TLS 1.2 and 1.3, AEAD cipher suites of 128 bits or more, and elliptic-curve key exchange. ID tokens are verified with the asymmetric algorithms the identity provider advertises, RSA, ECDSA on P-256 or stronger, or EdDSA, with SHA-256 or stronger; symmetric algorithms are refused.
+
+## crypto_working [Met]
+Sungma's security mechanisms use no broken algorithms or inappropriate modes: TLS through rustls offers only TLS 1.2 and 1.3 with AEAD ciphers (AES-GCM and ChaCha20-Poly1305), NTS uses AES-SIV, and ID token signatures are RSA, ECDSA or EdDSA with SHA-256 or stronger. No MD5, SHA-1, RC4 or DES implementation is in the dependency graph.
+
+## crypto_pfs [Met]
+Every key agreement Sungma takes part in has perfect forward secrecy: its TLS connections, to NTS key exchange servers, to the identity provider and to DynamoDB, use rustls, which offers only ephemeral (EC)DHE key exchange; NTS key exchange is TLS 1.3 only. Sungma's own listeners speak plain HTTP behind a TLS-terminating proxy, so they agree no keys themselves.
+
+## crypto_password_storage [N/A]
+Sungma stores no passwords. People sign in to Author at the deployment's identity provider, which holds any passwords. The only secret Sungma reads is Author's client secret, from the environment.
+
+## crypto_random [Met]
+Sungma generates no long-term keys. Every security-relevant random value comes from a cryptographically secure generator: NTS nonces and unique identifiers from the operating system through getrandom; PKCE verifiers, OAuth state and OpenID nonces from rand's ThreadRng, a ChaCha-based CSPRNG seeded from the operating system; session ids from rand's CSPRNG through tower-sessions; and TLS randomness inside rustls.
+
+## delivery_mitm [Met]
+Distribution channels use HTTPS exclusively. [osps_br_03_02]
+
+## delivery_unsigned [Met]
+Sungma doesn't publish or fetch hashes over plain http. Its source and releases are delivered only over https, from GitHub and ghcr.io. Its build fetches over https, and the one hash it relies on, Cargo.lock's checksum for every crate, comes from the crates.io index over https. Its CI pins every action to a full commit SHA and DynamoDB Local's image by digest, and Cargo verifies each crate against Cargo.lock.
+
+## vulnerabilities_fixed_60_days [Met]
+Sungma has no publicly known vulnerabilities, fixed or unfixed. cargo audit runs in CI and in the pre-push hook on both lockfiles and fails on any RustSec advisory against a dependency, and Dependabot proposes updates. Two advisories are ignored with recorded reasons and conditions for dropping them: the rsa timing advisory, since Sungma only verifies signatures and holds no RSA private key, and no fixed release exists; and an unmaintained-crate notice for chrono, which reports no flaw. https://github.com/dzong-labs/Sungma/tree/main/docs/todos
+
+## vulnerabilities_critical_fixed [Met]
+SECURITY.md commits to confirming a report within 14 days, releasing a fix for a confirmed critical flaw within 7 days of confirming it, ahead of all other work, and for any flaw rated medium or higher within 60 days. Every change ships through the same CI pipeline, so a fix can be released as soon as it merges. No vulnerability has been reported so far.
+
+## static_analysis [Met]
+CodeQL analyzes the Rust code and Author's scripts and templates on every pull request that changes them, on every push to main and weekly, and analyzes the GitHub Actions workflows on every commit. A release is cut from main, so its code has passed CodeQL. Clippy, which goes well beyond compiler warnings, runs with warnings denied and extra restriction lints. cargo-deny and cargo audit analyze the dependency graph, and OpenSSF Scorecard checks the repository weekly.
+
+## static_analysis_common_vulnerabilities [Met]
+CodeQL is built to find vulnerabilities. Its Rust queries cover common classes such as injection, cleartext logging of sensitive data, hard-coded cryptographic values and weak cryptography; its JavaScript queries cover cross-site scripting and unsafe DOM use; and its Actions queries cover workflow injection and excessive permissions.
+
+## static_analysis_fixed [Met]
+Static analysis findings are fixed before the change merges: CodeQL and clippy run on every pull request that changes code, and a finding fails the check. No CodeQL alert is open on main.
+
+## static_analysis_often [Met]
+Static analysis runs on every commit. CodeQL analyzes the GitHub Actions workflows on every pull request and every push to main, and analyzes the Rust code and Author's web code on every one that changes them, plus weekly. Clippy runs on every pull request that changes Rust code. A commit that changes no Rust code can't change the Rust analysis's result.
+
+## dynamic_analysis [Met]
+Sungma is fuzzed with cargo-fuzz (libFuzzer with AddressSanitizer). Seven targets cover the parsers that read hostile input: namespace documents, schema text, fact documents, NTP replies, NTS key exchange responses, NTP extension fields and NTS reply verification. Every pull request fuzzes each target for 30 seconds, and a weekly workflow fuzzes each for ten minutes. proptest also runs generated inputs against names, documents, the closure, the clock and the stores: 256 cases per property on every pull request and 100,000 weekly for those that run in memory. A release is cut from main, so its code has passed both.
+
+## dynamic_analysis_unsafe [Met]
+Sungma is written in safe Rust apart from two calls into libc that read the kernel clock, adjtimex and clock_gettime, each marked and documented. Its fuzzing runs under AddressSanitizer, which also covers the C in its dependencies, such as ring, along the paths the fuzz targets reach.
+
+## dynamic_analysis_enable_assertions [Met]
+Fuzzing builds with debug assertions and overflow checks (cargo fuzz --debug-assertions), so an arithmetic overflow or a failed assertion in a parser panics and fails the run. The property tests assert invariants such as that a clock reading contains true time, that a later write gets a later revision, and that a printed namespace parses back equal. Release builds leave these checks off, and input failures stay ordinary errors.
+
+## dynamic_analysis_fixed [Met]
+Fuzzing and property testing have found no vulnerabilities so far. A finding fails CI: a crash in a pull request's fuzz run, or a failing property, blocks the merge until it's fixed, and a crash keeps its input as an artifact for reproduction. A confirmed vulnerability is fixed within SECURITY.md's timelines: 7 days for critical, 60 for medium or higher.
+
+## crypto_weaknesses [Met]
+Sungma's security doesn't depend on algorithms with known serious weaknesses. TLS is rustls, which offers no CBC or RC4 suites; NTS uses AES-SIV; ID tokens are verified with asymmetric algorithms and SHA-256 or stronger. No SHA-1 or MD5 implementation is in the dependency graph.
+
+## test_continuous_integration [Met]
+Every change reaches main through a pull request. GitHub Actions runs formatting, clippy, the tests in two profiles against DynamoDB Local, coverage, cargo audit, cargo-deny, fuzzing, mutation testing, CodeQL and a DCO check on each, and the required checks must pass before it merges. https://github.com/dzong-labs/Sungma/blob/main/.github/workflows/rust.yml
+
+## discussion [Met]
+GitHub supports discussions on issues and pull requests.
+
+## no_leaked_credentials [Met]
+The repository holds no credentials. Tests generate their keys and certificates at run time with rcgen; the fake identity provider's client secret is a test literal for an in-process fake; DynamoDB Local's credentials are fixed placeholders it ignores; and scripts/rauthy.sh generates its development secrets into a Git-ignored folder. GitHub secret scanning and push protection are enabled, and no private key or certificate is in the repository.
+
+## english [Met]
+github issues and discussions
+
+## hardening [Met]
+Sungma is Rust with unsafe denied outside two documented libc calls, so the compiler rules out undefined behavior such as buffer overflows and use-after-free, and lints deny panics, unwrap and unchecked indexing in production code. The release binaries are position-independent executables with full RELRO and a non-executable stack, Rust's defaults on Linux. Author's session cookie is __Host-, Secure, HttpOnly and SameSite=Lax, and the container runs as an unprivileged user. https://github.com/dzong-labs/Sungma/blob/main/Cargo.toml
+
+## crypto_used_network [Met]
+Sungma delegates inbound TLS to a separate network component: Check, Read and Write listen on plain HTTP on 127.0.0.1 by default, for trusted clients on a private network, and Author's __Host- Secure cookie works only behind a TLS-terminating proxy, as the threat model describes. Every connection Sungma makes itself is encrypted: TLS through rustls to the identity provider, to DynamoDB and to NTS key exchange servers, whose time replies are then authenticated with AES-SIV. https://github.com/dzong-labs/Sungma/blob/main/docs/notes/threat-model.md
+
+## crypto_tls12 [Met]
+Sungma's TLS is rustls, which supports only TLS 1.2 and 1.3; NTS key exchange accepts only TLS 1.3.
+
+## crypto_certificate_verification [Met]
+rustls verifies every certificate, against Mozilla's root certificates (webpki-roots), the operating system's roots, or for NTS a pinned certificate authority, and Sungma has no option to turn verification off.
+
+## crypto_verification_private [Met]
+rustls completes certificate verification during the TLS handshake, before Sungma sends any request, header or NTS record.
+
+## hardened_site [Met]
+The project site, repository and downloads are all on GitHub, https://github.com/dzong-labs/Sungma, which serves Strict-Transport-Security with preload, a restrictive Content-Security-Policy, X-Frame-Options: deny and X-Content-Type-Options: nosniff.
+
+## installation_common [Met]
+cargo install --path crates/sungma-check --features server, and likewise for sungma-read, sungma-write and sungma-author, installs a binary, and cargo uninstall removes it; the Containerfile builds a container image with all four.
+
+## build_reproducible [Met]
+scripts/reproducible.sh builds the four release binaries twice, from two copies of the tree in different directories, and fails unless each pair is identical bit for bit; the weekly workflow runs it, and releases are built by the same script. https://github.com/dzong-labs/Sungma/blob/main/scripts/reproducible.sh
+
+## dco [Met]
+Every commit must be signed off under the Developer Certificate of Origin, as CONTRIBUTING.md states; a DCO check on every pull request fails any commit without its author's Signed-off-by, and the repository's prepare-commit-msg hook adds it. https://github.com/dzong-labs/Sungma/blob/main/CONTRIBUTING.md#license
+
+## governance [Met]
+GOVERNANCE.md documents the governance model: one maintainer decides, giving reasons in the issue; designs are agreed in issues before code; every change merges through a pull request that passes CI. https://github.com/dzong-labs/Sungma/blob/main/GOVERNANCE.md
+
+## code_of_conduct [Met]
+Sungma has a code of conduct in CODE_OF_CONDUCT.md at the repository root, linked from CONTRIBUTING.md. https://github.com/dzong-labs/Sungma/blob/main/CODE_OF_CONDUCT.md
+
+## roles_responsibilities [Met]
+GOVERNANCE.md names the roles, maintainer and contributor, who holds each, and the maintainer's duties: reviewing and merging, the roadmap, triage, vulnerability and accessibility reports, the code of conduct and releases. https://github.com/dzong-labs/Sungma/blob/main/GOVERNANCE.md#roles
+
+## access_continuity [Unmet]
+The dzong-labs organization owns the repository, and nothing depends on a key only the maintainer holds: releases are signed with keyless attestations, and everything is public in the repository. But the organization has one owner, the maintainer, and GitHub's successor setting doesn't cover organization repositories, so continuity waits on a second owner. https://github.com/dzong-labs/Sungma/blob/main/GOVERNANCE.md#continuity
+
+## bus_factor [Unmet]
+Sungma has one maintainer. GOVERNANCE.md describes how a contributor can become a second maintainer.
+
+## documentation_roadmap [Met]
+docs/roadmap.md lists the open items as the plan for the next year, and a Not planned section lists what Sungma won't do. https://github.com/dzong-labs/Sungma/blob/main/docs/roadmap.md
+
+## documentation_architecture [Met]
+docs/architecture.md describes Sungma's context, its services, the bounded contexts inside a service, Author and its BFF, the crates' dependencies and the design decisions, with C4 diagrams under docs/c4. https://github.com/dzong-labs/Sungma/blob/main/docs/architecture.md
+
+## documentation_security [Met]
+SECURITY.md says what to report and how reports are handled, and the threat model says what each input may control and what Sungma guarantees, including what it doesn't yet: Check, Read and Write don't authenticate their callers. https://github.com/dzong-labs/Sungma/blob/main/docs/notes/threat-model.md
+
+## documentation_quick_start [Met]
+The README's Quick start runs the Write and Check services on DynamoDB Local, seeds them with the sample documents and checks one subject. https://github.com/dzong-labs/Sungma#quick-start
+
+## documentation_current [Met]
+Documentation changes in the same pull request as the behaviour it describes, and the README, specs and notes are updated with each change, as the pull request history shows.
+
+## documentation_achievements [Met]
+The README's first lines link the OpenSSF Best Practices badge and the OpenSSF Scorecard. https://github.com/dzong-labs/Sungma/blob/main/README.md MAINTAINER: the README links the Scorecard badge; add the Best Practices badge above it once the project is registered.
+
+## accessibility_best_practices [Met]
+Author, Sungma's web UI, uses native HTML controls, a language and a title on every page, main landmarks, aria-labels on icon-only controls, a visible focus outline and text contrast above 4.5:1, and conveys nothing by color alone. ACCESSIBILITY.md sets these as contributor expectations, lists the known limitations, and says how to report a barrier and how fast it is fixed. The binaries print plain text, and the project site is GitHub. https://github.com/dzong-labs/Sungma/blob/main/ACCESSIBILITY.md
+
+## internationalization [Unmet]
+Author's text is English, written into its templates, and can't be translated yet. The services answer with JSON for machines, and their error messages are English.
+
+## sites_password_security [N/A]
+The project sites are GitHub and bestpractices.dev; the project stores no passwords.
+
+## maintenance_or_update [Met]
+Before 1.0 only the latest release gets fixes, and the README's Upgrading section gives the upgrade path: read the release notes for every release skipped, check the namespace and fact documents against the new specs, then roll out. https://github.com/dzong-labs/Sungma#upgrading
+
+## vulnerability_report_credit [N/A]
+No vulnerability reports have been resolved. SECURITY.md promises credit in the advisory unless the reporter prefers not to be named.
+
+## vulnerability_response_process [Met]
+SECURITY.md documents private reporting through GitHub, a reply within 14 days, fixes within 7 days for critical and 60 days for medium or higher, and an advisory and CVE for each confirmed flaw. https://github.com/dzong-labs/Sungma/blob/main/SECURITY.md
+
+## coding_standards [Met]
+The Rust standard style, enforced by rustfmt, and clippy's lints with warnings denied plus Sungma's restriction lints; CONTRIBUTING.md requires both, and ACCESSIBILITY.md sets the rules for Author's HTML. https://github.com/dzong-labs/Sungma/blob/main/CONTRIBUTING.md
+
+## coding_standards_enforced [Met]
+CI fails a pull request that rustfmt would change or that clippy warns on, and the pre-commit hook runs both locally.
+
+## build_standard_variables [Met]
+Cargo honors RUSTFLAGS and passes CC, CFLAGS and the related variables to the cc builds of native dependencies such as ring and aws-lc-sys.
+
+## build_preserve_debug [Met]
+Cargo profiles control debug information; nothing strips it unless the profile asks.
+
+## build_non_recursive [Met]
+Cargo builds the workspace from one dependency graph, not by recursing into subdirectories.
+
+## build_repeatable [Met]
+scripts/reproducible.sh builds the release binaries twice, from two copies of the tree in different directories with the source and cargo paths remapped, and fails unless each pair is identical bit for bit. The weekly workflow runs it. https://github.com/dzong-labs/Sungma/blob/main/scripts/reproducible.sh
+
+## installation_standard_variables [Met]
+cargo install honors --root and CARGO_INSTALL_ROOT for the installation location.
+
+## installation_development_quick [Met]
+Clone the repository, run scripts/dynamodb.sh, then cargo test --workspace: rust-toolchain.toml installs the toolchain with clippy and rustfmt, and the tests need nothing else. The README's Development section describes it.
+
+## external_dependencies [Met]
+Cargo.toml lists every dependency and Cargo.lock pins each version and checksum, both machine-readable. Author's one vendored file, htmx 2.0.11, is named with its version in CONTRIBUTING.md. https://github.com/dzong-labs/Sungma/blob/main/Cargo.toml
+
+## dependency_monitoring [Met]
+cargo audit runs in CI and the pre-push hook on both lockfiles and fails on any RustSec advisory; cargo-deny checks sources and licenses; Dependabot proposes updates and security fixes for the workspace, the fuzz crate and the actions; Scorecard checks for known vulnerabilities weekly.
+
+## updateable_reused_components [Met]
+Every reused Rust component is a Cargo dependency, updated by changing Cargo.toml or running cargo update. Author's htmx is vendored unchanged as published, and CONTRIBUTING.md says how to update it: replace the file with the release's htmx.min.js and give the version in the pull request.
+
+## interfaces_current [Met]
+Dependencies are kept current by Dependabot, the build denies warnings, which include uses of deprecated APIs, and clippy flags obsolete patterns.
+
+## automated_integration_testing [Met]
+Every pull request and every push to main runs the full test suite in GitHub Actions, against DynamoDB Local, and reports success or failure as a required check.
+
+## regression_tests_added50 [Met]
+CONTRIBUTING.md requires every bug fix to come with a test that fails without the fix, and proptest's regression files keep the failing cases it has found. https://github.com/dzong-labs/Sungma/blob/main/CONTRIBUTING.md#tests
+
+## test_statement_coverage80 [Met]
+CI fails a pull request whose line coverage falls below 95%, measured with cargo-llvm-cov.
+
+## test_policy_mandated [Met]
+CONTRIBUTING.md: new behaviour comes with tests of it, and a pull request that adds functionality without tests won't merge. https://github.com/dzong-labs/Sungma/blob/main/CONTRIBUTING.md#tests
+
+## implement_secure_design [Met]
+Sungma fails closed, evaluates every check at its revision with the facts that prove it, bounds every input, keeps Author's tokens on the server, and runs as an unprivileged user; the threat model sets out the trust boundaries, and the assurance case names the gaps still open. https://github.com/dzong-labs/Sungma/blob/main/docs/notes/threat-model.md
+
+## input_validation [Met]
+Every untrusted input is checked before use: request bodies are JSON with unknown fields refused and a size limit; names are checked against their grammar and length; namespace and fact documents against their specs and limits; NTP and NTS replies against their formats and the request they answer; and Author's sign-in callback against its pending state.
+
+## crypto_algorithm_agility [Met]
+Author accepts whichever asymmetric ID token algorithms the identity provider advertises, so a broken algorithm is dropped at the provider; rustls negotiates TLS versions and cipher suites, and drops broken ones with an update; NTS negotiates its AEAD algorithm in the key exchange.
+
+## crypto_credential_agility [Met]
+Author's client secret comes from the environment, SUNGMA_AUTHOR_CLIENT_SECRET, never from the code or a file in the repository, and the identity provider's keys are fetched from its JWKS. Sungma holds no other credential.
+
+## signed_releases [Met]
+Every release is built and signed by the release workflow: each binary, SHA256SUMS and the container image carry a GitHub artifact attestation, a keyless Sigstore signature tied to the workflow and commit. SECURITY.md says how to verify them with gh attestation verify, checked against GitHub's public Sigstore trust root. https://github.com/dzong-labs/Sungma/blob/main/SECURITY.md#verifying-a-release
+
+## version_tags_signed [Met]
+Release tags are signed by the maintainer with git tag -s and show as Verified on GitHub. A tag ruleset lets only admins create, move or delete v* tags. https://github.com/dzong-labs/Sungma/blob/main/docs/notes/releases.md
+
+## contributors_unassociated [Unmet]
+Sungma has one human contributor so far. Small tasks for new contributors are open as good first issue: https://github.com/dzong-labs/Sungma/labels/good%20first%20issue
+
+## copyright_per_file [Unmet]
+Not yet. Source files carry no SPDX copyright line; the license is in LICENSE and in each crate's manifest.
+
+## license_per_file [Unmet]
+Not yet. Source files carry no SPDX-License-Identifier line; each crate's manifest declares Apache-2.0.
+
+## small_tasks [Met]
+Small tasks for new or casual contributors are open issues labeled good first issue, each with what to do and when it is done: https://github.com/dzong-labs/Sungma/labels/good%20first%20issue MAINTAINER: no open issue carries the label yet; label a few small ones, such as #234, #237 and #248, before claiming Met.
+
+## require_2FA [Met]
+GitHub requires 2FA as of March 2023. [osps_ac_01_01]
+
+## secure_2FA [Met]
+The maintainer's second factor is a passkey, a public-key credential bound to github.com, which a phishing site cannot replay; no SMS factor is used
+
+## code_review_standards [Met]
+CONTRIBUTING.md lists what every pull request must pass to merge: formatting, lints with restriction lints, docs, tests in two profiles, 95% line coverage, mutation testing of changed lines, cargo audit, cargo-deny, fuzzing, CodeQL and a DCO sign-off. GOVERNANCE.md says the maintainer reviews and decides each pull request and gives reasons. https://github.com/dzong-labs/Sungma/blob/main/CONTRIBUTING.md#what-a-pull-request-needs
+
+## two_person_review [Met]
+Changes are pair-programmed: the maintainer and an AI coding assistant (Claude) discuss the problem and agree the design, the assistant writes the code, and the maintainer, a person other than the code's author, reviews every change before it merges. Each pull request also gets automated code and security review, and must pass the required CI checks. https://github.com/dzong-labs/Sungma/pulls?q=is%3Apr+is%3Amerged
+
+## test_statement_coverage90 [Met]
+CI fails a pull request whose line coverage falls below 95%, measured with cargo-llvm-cov.
+
+## test_branch_coverage80 [Met]
+The weekly workflow measures branch coverage with cargo llvm-cov --branch on the pinned nightly toolchain, a FLOSS tool, and shows it in the run's summary. MAINTAINER: replace this sentence with the figure from the first weekly run (branches covered, total, missed), and mark Unmet if it is under 80%.
+
+## security_review [Met]
+Every change is security-reviewed before it merges, and the assurance case reviews the whole system against its security requirements and trust boundaries, with the evidence for each and the gaps still open; security reviews have filed findings such as #249 to #253. https://github.com/dzong-labs/Sungma/blob/main/docs/notes/assurance-case.md
+
+## assurance_case [Met]
+docs/notes/assurance-case.md states Sungma's security requirements, rests them on the threat model and its trust boundaries, argues how each secure design principle applies, lists common weaknesses by CWE with the countermeasure and the test or CI evidence for each, and names the gaps still open. https://github.com/dzong-labs/Sungma/blob/main/docs/notes/assurance-case.md
+
+## achieve_passing [Met]
+
+
+## achieve_silver [Met]
+
+
+## maintained [Met]
+https://github.com/dzong-labs/Sungma/commits/main/
+

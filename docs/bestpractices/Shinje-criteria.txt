@@ -1,0 +1,396 @@
+## sites_https [Met]
+Given only https: URLs.
+
+## description_good [Met]
+https://github.com/dzong-labs/Shinje/blob/main/README.md
+
+## interact [Met]
+https://github.com/dzong-labs/Shinje/blob/main/CONTRIBUTING.md
+
+## contribution [Met]
+Non-trivial contribution file in repository: <https://github.com/dzong-labs/Shinje/blob/main/CONTRIBUTING.md>.
+
+## contribution_requirements [Met]
+https://github.com/dzong-labs/Shinje/blob/main/CONTRIBUTING.md
+
+## license_location [Met]
+Non-trivial license location file in repository: <https://github.com/dzong-labs/Shinje/blob/main/LICENSE>.
+
+## floss_license [Met]
+The Apache-2.0 license is approved by the Open Source Initiative (OSI).
+
+## floss_license_osi [Met]
+The Apache-2.0 license is approved by the Open Source Initiative (OSI).
+
+## documentation_basics [N/A]
+Shinje has no software yet. The README describes what it will be, a risk-adaptive access control system with UEBA as one of its signals, and ROADMAP.md says nothing is built. Once code lands: the README or wiki says how to install, configure and use it.
+
+## documentation_interface [N/A]
+Shinje has no software yet, so it has no external interface to document. Once code lands: reference documentation of its inputs and outputs, such as the request it judges, the signals it reads, the policy format and the decision it returns.
+
+## repo_public [Met]
+Repository on GitHub, which provides public git repositories with URLs.
+
+## repo_track [Met]
+Repository on GitHub, which uses git. git can track the changes, who made them, and when they were made.
+
+## repo_interim [Met]
+Every change reaches main through a pull request, so the interim versions between releases are on main for review. https://github.com/dzong-labs/Shinje/commits/main
+
+## repo_distributed [Met]
+Repository on GitHub, which uses git. git is distributed.
+
+## version_unique [Met]
+No release yet. The release workflow runs only on a v* tag, names the release after the tag, and refuses to change a published release, so each release has a unique version. https://github.com/dzong-labs/Shinje/blob/main/docs/notes/releases.md
+
+## version_semver [Met]
+Shinje follows Semantic Versioning, as docs/notes/releases.md states. https://github.com/dzong-labs/Shinje/blob/main/docs/notes/releases.md
+
+## version_tags [Met]
+Each release is a signed v* git tag; the release workflow runs only on those tags. No release has been tagged yet. https://github.com/dzong-labs/Shinje/blob/main/docs/notes/releases.md
+
+## release_notes [N/A]
+No release yet. Once one is cut: the release workflow creates a draft with notes GitHub generates from the merged pull requests, and the maintainer edits them for users before publishing, at https://github.com/dzong-labs/Shinje/releases.
+
+## release_notes_vulns [N/A]
+No release yet, and no vulnerabilities have been reported in Shinje. SECURITY.md commits to naming each fixed vulnerability in the release notes.
+
+## report_tracker [Met]
+https://github.com/dzong-labs/Shinje/issues
+
+## report_process [Met]
+Non-trivial SECURITY[.md] file found file in repository: <https://github.com/dzong-labs/Shinje/blob/main/SECURITY.md>. [osps_do_02_01]
+
+## report_responses [Met]
+project is not yet 2 months old, and no bug report has been filed
+
+## enhancement_responses [Met]
+project is not yet 2 months old, and no enhancement request has been filed
+
+## report_archive [Met]
+https://github.com/dzong-labs/Shinje/issues
+
+## vulnerability_report_process [Met]
+https://github.com/dzong-labs/Shinje/blob/main/SECURITY.md
+
+## vulnerability_report_private [Met]
+https://github.com/dzong-labs/Shinje/blob/main/SECURITY.md
+
+## vulnerability_report_response [Met]
+the project has never had any vulnerability reports
+
+## build [N/A]
+Shinje has no code to build yet; its implementation language isn't chosen. Once code lands: the language's standard build tool builds it, and CI builds every pull request.
+
+## build_common_tools [N/A]
+No code to build yet. Once code lands: the language's common build tool, such as Cargo for Rust.
+
+## build_floss_tools [N/A]
+No code to build yet. Once code lands: a build that needs only FLOSS tools.
+
+## test [Unmet]
+Shinje has no code yet, so it has no test suite. Once code lands: an automated test suite released under Apache-2.0 with the code, run by the language's standard test command, documented in the README, and run by CI on every pull request.
+
+## test_invocation [Unmet]
+No test suite yet. Once code lands: the language's standard invocation, such as cargo test --workspace, runs it, and the README's Development section says so.
+
+## test_most [Unmet]
+No code or tests yet. Once code lands: CI fails a pull request whose line coverage drops below a floor, as tsong does at 95%, with property tests and fuzzing over the inputs Shinje reads: requests, signals and policies.
+
+## test_policy [Met]
+CONTRIBUTING.md, "Tests": new behaviour comes with tests of it, a bug fix comes with a test that fails without the fix, and a pull request that adds functionality without tests won't merge. https://github.com/dzong-labs/Shinje/blob/main/CONTRIBUTING.md#tests
+
+## tests_are_added [Unmet]
+No functionality has been added yet, so there are no tests to show. Once code lands: each major change merges with its tests in the same pull request, as CONTRIBUTING.md requires, and CI's coverage floor gates every merge.
+
+## tests_documented_added [Met]
+The instructions for change proposals, CONTRIBUTING.md, state it under "Tests": new behaviour comes with tests, a bug fix comes with a test that fails without the fix, and a pull request that adds functionality without tests won't merge. https://github.com/dzong-labs/Shinje/blob/main/CONTRIBUTING.md#tests
+
+## warnings [N/A]
+No code to compile or lint yet. Once code lands: CI builds and lints with the language's compiler warnings and linter, warnings denied.
+
+## warnings_fixed [N/A]
+No code yet. Once code lands: warnings fail CI, so main has none.
+
+## warnings_strict [N/A]
+No code yet. Once code lands: every warning is an error, with restriction lints beyond the linter's defaults, as tsong's workspace lints do.
+
+## know_secure_design [Met]
+The primary developer knows the secure design principles and applies them here:
+- Separation of privilege: the README's design keeps detection apart from decision. UEBA scores behaviour and reports; only the RAdAC policy decides access, weighing UEBA's score as one signal among several.
+- Fail-safe defaults: the release workflow refuses a tag whose commit isn't on main, and never changes a published release.
+- Least privilege: every workflow's token is read-only by default, and each job asks only for the permissions it uses. Checkouts don't keep credentials.
+- Economy of mechanism and open design: releases are signed by the release workflow with a short-lived Sigstore certificate, so no signing key exists to protect.
+Once code lands, the threat model (ROADMAP item 2) documents how each principle applies to Shinje's code.
+
+## know_common_errors [Met]
+The primary developer knows the common errors for this kind of software and how to counter them:
+- Missing or incorrect authorization (CWE-862, CWE-863) and failing open: Shinje's purpose is to decide access, so its threat model, before the code that decides access (ROADMAP item 2), sets what each input may control.
+- Workflow injection: no workflow puts an untrusted value inline in a script; values pass through environment variables.
+- Excessive workflow permissions: read-only by default, write only per job where needed.
+- Compromised dependencies (CWE-1104): every action is pinned to a full commit SHA, and Dependabot proposes updates.
+- Credential leaks (CWE-798): checkouts don't persist credentials, GitHub secret scanning and push protection are on, and CONTRIBUTING.md forbids committing any secret.
+
+## crypto_published [N/A]
+Shinje has no code and uses no cryptography yet. Once code lands: only published, expert-reviewed algorithms and protocols, through established libraries.
+
+## crypto_call [N/A]
+No code yet. Once code lands: every cryptographic function comes from a dedicated library, as CONTRIBUTING.md requires; Shinje implements none.
+
+## crypto_floss [N/A]
+No code yet. Once code lands: cryptography only from FLOSS libraries, with a license check on dependencies in CI.
+
+## crypto_keylength [N/A]
+No code yet. Once code lands: defaults that meet NIST's 2030 minimums, and no option for smaller keys.
+
+## crypto_working [N/A]
+No code yet. Once code lands: no broken algorithms or modes, such as MD5, RC4, DES or ECB.
+
+## crypto_pfs [N/A]
+No code yet. Once code lands: any key agreement through TLS 1.2 or 1.3 with ephemeral key exchange.
+
+## crypto_password_storage [N/A]
+Shinje has no code and stores no passwords yet. Once code lands: if it stores any password, it stores an iterated, salted hash from a dedicated library.
+
+## crypto_random [N/A]
+No code yet. Once code lands: any security-relevant random value from the operating system's CSPRNG.
+
+## delivery_mitm [Met]
+Distribution channels use HTTPS exclusively. [osps_br_03_02]
+
+## delivery_unsigned [Met]
+Shinje doesn't publish or fetch hashes over plain http. Its source and releases are delivered only over https, from GitHub, and each release's SHA256SUMS carries a GitHub artifact attestation. Its CI pins every action to a full commit SHA.
+
+## vulnerabilities_fixed_60_days [Met]
+Shinje has no publicly known vulnerabilities, fixed or unfixed. Dependabot alerts and security updates are on, and Dependabot proposes updates to the pinned actions weekly.
+
+## vulnerabilities_critical_fixed [Met]
+SECURITY.md commits to confirming a report within 14 days, releasing a fix for a confirmed critical flaw within 7 days of confirming it, ahead of all other work, and for any flaw rated medium or higher within 60 days. No vulnerability has been reported so far.
+
+## static_analysis [Met]
+CodeQL analyzes the GitHub Actions workflows, the only code Shinje has, on every pull request, every push to main and weekly. A release is cut from main, so its contents have passed CodeQL. OpenSSF Scorecard checks the repository weekly. Once code lands: CodeQL for its language, and the language's linter with warnings denied.
+
+## static_analysis_common_vulnerabilities [Met]
+CodeQL is built to find vulnerabilities. Its Actions queries cover workflow injection, excessive permissions and untrusted checkouts. Once code lands, CodeQL's queries for the chosen language cover classes such as injection, cleartext logging of sensitive data and weak cryptography.
+
+## static_analysis_fixed [Met]
+Static analysis findings are fixed before the change merges: CodeQL runs on every pull request. No CodeQL alert has been open on main.
+
+## static_analysis_often [Met]
+CodeQL analyzes the workflows on every pull request and every push to main.
+
+## dynamic_analysis [N/A]
+No code yet. Once code lands: fuzzing of every parser of untrusted input, such as requests, signals and policies, and property tests of the risk score and the policy's decisions, on every pull request and longer weekly, as tsong does.
+
+## dynamic_analysis_unsafe [N/A]
+No code yet, and the language isn't chosen. Once code lands: if the language is memory-safe, such as safe Rust, say so and fuzz under AddressSanitizer for native dependencies; otherwise run a memory-safety tool such as AddressSanitizer in CI.
+
+## dynamic_analysis_enable_assertions [N/A]
+No code yet. Once code lands: debug assertions on the code's invariants, run in tests, property tests and fuzzing.
+
+## dynamic_analysis_fixed [N/A]
+No code yet, so no dynamic analysis has run. Once code lands: a fuzzing or property failure fails CI and blocks the merge, and a confirmed vulnerability is fixed within SECURITY.md's timelines.
+
+## crypto_weaknesses [N/A]
+No code and no cryptography yet. Once code lands: no algorithm or mode with known serious weaknesses.
+
+## test_continuous_integration [Unmet]
+Every change reaches main through a pull request, and CI runs CodeQL and a DCO check on each, but there are no tests to run yet. Once code lands: the test suite, lints, coverage and fuzzing run on every pull request as required checks.
+
+## discussion [Met]
+GitHub supports discussions on issues and pull requests, and GitHub Discussions is on. https://github.com/dzong-labs/Shinje/discussions
+
+## no_leaked_credentials [Met]
+The repository holds no credentials: its history is the README, LICENSE, .gitignore, and the docs, templates, hook, script and workflows. GitHub secret scanning and push protection are enabled.
+
+## english [Met]
+github issues and discussions
+
+## hardening [N/A]
+No code or build yet. Once code lands: hardening suited to the language, such as safe code only, panics denied by lint, and a release binary built as a position-independent executable with full RELRO and a non-executable stack.
+
+## crypto_used_network [N/A]
+Shinje has no code and makes no network connections yet. Once code lands: every connection it makes is encrypted, and any listener it serves is TLS or sits behind a TLS-terminating component, as documented.
+
+## crypto_tls12 [N/A]
+No code yet. Once code lands: TLS 1.2 and 1.3 only.
+
+## crypto_certificate_verification [N/A]
+No code yet. Once code lands: certificates verified by default, with no option to turn verification off.
+
+## crypto_verification_private [N/A]
+No code yet. Once code lands: certificate verification completes before any request or header is sent.
+
+## hardened_site [Met]
+The project site, repository and downloads are all on GitHub, https://github.com/dzong-labs/Shinje, which serves Strict-Transport-Security with preload, a restrictive Content-Security-Policy, X-Frame-Options: deny and X-Content-Type-Options: nosniff.
+
+## installation_common [N/A]
+Shinje has no software to install yet. Once code lands: the language's standard install and uninstall, and a container image.
+
+## build_reproducible [N/A]
+Shinje produces no build results yet; a release is a git archive of the tagged commit. Once code lands: a script builds the release twice from two copies of the tree and fails unless the results are identical, run weekly and used by the release workflow, as tsong's scripts/reproducible.sh does.
+
+## dco [Met]
+Every commit must be signed off under the Developer Certificate of Origin, as CONTRIBUTING.md states; a DCO check on every pull request fails any commit without its author's Signed-off-by, and the repository's prepare-commit-msg hook adds it. https://github.com/dzong-labs/Shinje/blob/main/CONTRIBUTING.md#license
+
+## governance [Met]
+GOVERNANCE.md documents the governance model: one maintainer decides, giving reasons in the issue; designs are agreed in issues before code; every change merges through a pull request that passes CI. https://github.com/dzong-labs/Shinje/blob/main/GOVERNANCE.md
+
+## code_of_conduct [Met]
+Shinje has a code of conduct in CODE_OF_CONDUCT.md at the repository root, linked from CONTRIBUTING.md. https://github.com/dzong-labs/Shinje/blob/main/CODE_OF_CONDUCT.md
+
+## roles_responsibilities [Met]
+GOVERNANCE.md names the roles, maintainer and contributor, who holds each, and the maintainer's duties: reviewing and merging, the roadmap, triage, vulnerability handling, the code of conduct and releases. https://github.com/dzong-labs/Shinje/blob/main/GOVERNANCE.md#roles
+
+## access_continuity [Unmet]
+Shinje belongs to the dzong-labs organization, whose only owner is the maintainer. GitHub's successor setting covers repositories owned by a personal account, not by an organization, so it doesn't hand this repository on. Nothing depends on a key only the maintainer holds, and everything is public in the repository (GOVERNANCE.md#continuity). Needed: a second owner of the dzong-labs organization, or another arrangement that gives someone else admin access if the maintainer can't act, recorded in GOVERNANCE.md#continuity. https://github.com/dzong-labs/Shinje/blob/main/GOVERNANCE.md#continuity
+
+## bus_factor [Unmet]
+Shinje has one maintainer. GOVERNANCE.md describes how a contributor can become a second maintainer.
+
+## documentation_roadmap [Met]
+ROADMAP.md lists the plan for the next year, from the scope the README sets, in the order the items depend on each other, and a Not planned section lists what Shinje won't do. https://github.com/dzong-labs/Shinje/blob/main/ROADMAP.md
+
+## documentation_architecture [N/A]
+Shinje has no software yet. The README describes its parts at a high level: risk signals about the subject, resource and context, a policy that maps the risk score to a decision, and UEBA as one signal. Once code lands: ARCHITECTURE.md describes the components, how a request is judged, and the design decisions.
+
+## documentation_security [N/A]
+Shinje has no software yet. SECURITY.md says what to report and how reports are handled. Once code lands: the threat model (ROADMAP item 2) says what each input may control and what Shinje guarantees.
+
+## documentation_quick_start [N/A]
+No software to run yet. Once code lands: a Quick start in the README that builds and runs Shinje and judges a sample request.
+
+## documentation_current [Met]
+Documentation changes in the same pull request as what it describes. The README and ROADMAP.md say plainly that nothing is built yet, and CONTRIBUTING.md says which checks run today.
+
+## documentation_achievements [Met]
+The README's first lines link the OpenSSF Scorecard; the OpenSSF Best Practices badge goes beside it once the project is registered. https://github.com/dzong-labs/Shinje/blob/main/README.md
+
+## accessibility_best_practices [N/A]
+Shinje has no software or interface yet; its documentation is Markdown in the repository, rendered by GitHub, which follows accessibility practices. Once code lands: an ACCESSIBILITY.md for its output and any interface, as tsong has, with the accessibility issue form.
+
+## internationalization [N/A]
+Shinje has no software or user interface yet. Once code lands: say whether it has a user interface to localize.
+
+## sites_password_security [N/A]
+The project sites are GitHub and bestpractices.dev; the project stores no passwords.
+
+## maintenance_or_update [N/A]
+No release yet. SECURITY.md says that before 1.0 only the latest release will get security fixes. Once code lands: an Upgrading section in the README gives the upgrade path.
+
+## vulnerability_report_credit [N/A]
+No vulnerability reports have been resolved. SECURITY.md promises credit in the advisory unless the reporter prefers not to be named.
+
+## vulnerability_response_process [Met]
+SECURITY.md documents private reporting through GitHub, a reply within 14 days, fixes within 7 days for critical and 60 days for medium or higher, and an advisory and CVE for each confirmed flaw. https://github.com/dzong-labs/Shinje/blob/main/SECURITY.md
+
+## coding_standards [N/A]
+No code yet, and the language isn't chosen. Once code lands: CONTRIBUTING.md names the language's standard style and linter, as tsong's names rustfmt and clippy.
+
+## coding_standards_enforced [N/A]
+No code yet. Once code lands: CI fails a pull request the formatter would change or the linter warns on, and the pre-commit hook runs both locally.
+
+## build_standard_variables [N/A]
+No build yet. Once code lands: the build honors the standard variables, such as CC, CFLAGS and the language's own.
+
+## build_preserve_debug [N/A]
+No build yet. Once code lands: nothing strips debug information unless the build profile asks.
+
+## build_non_recursive [N/A]
+No build yet. Once code lands: one build graph, not recursive subdirectory builds.
+
+## build_repeatable [N/A]
+No build yet. Once code lands: the reproducible-build script described under build_reproducible.
+
+## installation_standard_variables [N/A]
+No software to install yet. Once code lands: the install honors the standard location variables, such as cargo install's --root and CARGO_INSTALL_ROOT.
+
+## installation_development_quick [N/A]
+No code to build or test yet. Once code lands: clone the repository and run the language's test command, with the toolchain pinned in the repository, as the README's Development section will describe.
+
+## external_dependencies [Met]
+Shinje's only dependencies so far are the GitHub Actions its workflows use, each named and pinned to a full commit SHA in the workflow files, which Dependabot reads. Once code lands: the language's manifest and lockfile list and pin every dependency. https://github.com/dzong-labs/Shinje/tree/main/.github/workflows
+
+## dependency_monitoring [Met]
+Dependabot proposes updates to the pinned actions weekly, Dependabot alerts and security updates are on, and Scorecard checks the repository weekly. Once code lands: the language's advisory audit, such as cargo audit and cargo-deny, runs in CI and fails on a known vulnerability.
+
+## updateable_reused_components [Met]
+Every reused component is a GitHub Action, updated by changing its pinned SHA, which Dependabot proposes; nothing is vendored.
+
+## interfaces_current [Met]
+Dependabot keeps the pinned actions current, and CodeQL's Actions queries flag unsafe workflow patterns.
+
+## automated_integration_testing [Unmet]
+Every pull request and every push to main runs CodeQL, and every pull request a DCO check, but there is no test suite yet. Once code lands: the full test suite runs on every pull request and push to main and reports as a required check.
+
+## regression_tests_added50 [N/A]
+No bug has been fixed yet. CONTRIBUTING.md requires every bug fix to come with a test that fails without the fix. https://github.com/dzong-labs/Shinje/blob/main/CONTRIBUTING.md#tests
+
+## test_statement_coverage80 [N/A]
+No code yet. Once code lands: CI fails a pull request whose line coverage falls below a floor of at least 90%, as tsong's 95% floor does.
+
+## test_policy_mandated [Met]
+CONTRIBUTING.md: new behaviour comes with tests of it, and a pull request that adds functionality without tests won't merge. https://github.com/dzong-labs/Shinje/blob/main/CONTRIBUTING.md#tests
+
+## implement_secure_design [N/A]
+No code yet. Once code lands: the threat model (ROADMAP item 2) sets the trust boundaries, and the code fails closed: a request that can't be scored, or a policy that fails validation, is denied.
+
+## input_validation [N/A]
+No code yet. Once code lands: every untrusted input, such as a request, a signal or a policy, is checked against an allowlist before use.
+
+## crypto_algorithm_agility [N/A]
+No code or cryptography yet. Once code lands: any algorithm Shinje uses is chosen in config, so a broken one can be dropped.
+
+## crypto_credential_agility [N/A]
+No code yet. Once code lands: keys and secrets live outside the config, as references to the environment or files.
+
+## signed_releases [Met]
+No release yet. Every release will be built and signed by the release workflow: the source archive and its SHA256SUMS each carry a GitHub artifact attestation, a keyless Sigstore signature tied to the workflow and commit, and the signed bundle is attached to the release. SECURITY.md says how to verify them with gh attestation verify. Once code lands: the binary and container image are signed the same way. https://github.com/dzong-labs/Shinje/blob/main/SECURITY.md#verifying-a-release
+
+## version_tags_signed [Met]
+Release tags are signed by the maintainer with git tag -s, as docs/notes/releases.md requires; no tag has been cut yet. A tag ruleset lets only admins create, move or delete v* tags. https://github.com/dzong-labs/Shinje/blob/main/docs/notes/releases.md
+
+## contributors_unassociated [Unmet]
+Shinje has one human contributor so far.
+
+## copyright_per_file [Unmet]
+Not yet. Needed once code lands: an SPDX copyright line in every source file, checked in CI by reuse lint, as tsong's issue #46 plans.
+
+## license_per_file [Unmet]
+Not yet. Needed once code lands: an SPDX-License-Identifier line in every source file, checked in CI by reuse lint, as tsong's issue #46 plans.
+
+## small_tasks [Unmet]
+No issue is labeled good first issue yet. Needed: open small, well-described tasks under that label, https://github.com/dzong-labs/Shinje/labels/good%20first%20issue
+
+## require_2FA [Met]
+GitHub requires 2FA as of March 2023. [osps_ac_01_01]
+
+## secure_2FA [Met]
+The maintainer's second factor is a passkey, a public-key credential bound to github.com, which a phishing site cannot replay; no SMS factor is used
+
+## code_review_standards [Met]
+CONTRIBUTING.md lists what every pull request must pass to merge: today a DCO sign-off and CodeQL, and the language's checks once code lands. GOVERNANCE.md says the maintainer reviews and decides each pull request and gives reasons. https://github.com/dzong-labs/Shinje/blob/main/CONTRIBUTING.md#what-a-pull-request-needs
+
+## two_person_review [Met]
+Changes are pair-programmed: the maintainer and an AI coding assistant (Claude) discuss the problem and agree the design, the assistant writes the change, and the maintainer, a person other than its author, reviews every change before it merges. Each pull request also gets automated code and security review, and must pass the required CI checks. https://github.com/dzong-labs/Shinje/pulls?q=is%3Apr+is%3Amerged
+
+## test_statement_coverage90 [N/A]
+No code yet. Once code lands: CI's line-coverage floor at 90% or more.
+
+## test_branch_coverage80 [N/A]
+No code yet. Once code lands: branch coverage of 80% or more, measured with a FLOSS tool, such as cargo llvm-cov --branch.
+
+## security_review [Unmet]
+Every change is security-reviewed before it merges, but Shinje has no code and no assurance case for a review of the whole system. Needed once code lands: a security review of the whole system against the assurance case.
+
+## assurance_case [Unmet]
+No code yet, so there is nothing to argue about. Needed once code lands: docs/notes/assurance-case.md, which states Shinje's security requirements, rests them on the threat model and its trust boundaries, argues how each secure design principle applies, and lists common weaknesses with the countermeasure and evidence for each, as tsong's does.
+
+## achieve_passing [Unmet]
+Blocked by test and tests_are_added, which allow no N/A and need code with tests.
+
+## achieve_silver [Unmet]
+Needs passing, then automated_integration_testing, assurance_case and access_continuity.
+
+## maintained [Met]
+https://github.com/dzong-labs/Shinje/commits/main/
