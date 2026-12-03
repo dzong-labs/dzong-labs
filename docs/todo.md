@@ -18,6 +18,7 @@ Bringing every dzong-labs repo to tsong's OpenSSF Best Practices standard (silve
 - [ ] Once the pull requests settle, build a `dzong-labs/template` repo from the shared files, and a `new-repo.sh` that creates a repo from it and applies:
   - squash-only merges, auto-merge, and branches deleted after merge
   - Discussions on
+  - sign-off required on web-based commits, so commits made in the GitHub editor pass the DCO check
   - secret scanning and push protection
   - immutable releases
   - the `main` and `release tags` rulesets, with the repo-admin bypass on tags (organization rulesets need GitHub Team; the organization is on the free plan)
