@@ -6,12 +6,16 @@ What the dzong-labs repositories share: notes, policies, logos, docs and scripts
 
 - [Tsong](https://github.com/dzong-labs/tsong): an API gateway and RFC 8693 token exchange issuer.
 - [Sungma](https://github.com/dzong-labs/Sungma): a Zanzibar-style relationship-based access control (ReBAC) service.
-- [Bounded-clock](https://github.com/dzong-labs/bounded-clock): a clock whose readings bound true time.
+- [Bounded-clock](https://github.com/dzong-labs/bounded-clock): a clock whose readings bound actual time.
 - [Shinje](https://github.com/dzong-labs/Shinje): a risk-adaptive access control system.
 
 ## The standard
 
 Every repository is held to the standard tsong holds for its [OpenSSF Best Practices badge](https://www.bestpractices.dev/projects/16914): silver, and as much of gold as it can meet. Each one has the same repository settings and rulesets, signed-off commits checked by a DCO workflow, CodeQL and Scorecard, Dependabot, and releases signed with build-provenance attestations.
+
+## Proofs
+
+Some promises can't be covered by tests, such as a clock never missing actual time. We prove those in [Lean](https://lean-lang.org/) with assume-guarantee reasoning. We write the guarantees first, from what the repository owes its users, along with the assumptions they rest on. Then we prove the code meets each guarantee under those assumptions, for every input. Each assumption is a hypothesis the proof states. Bounded-clock's proofs are in its `proofs/` directory.
 
 ## Layout
 
