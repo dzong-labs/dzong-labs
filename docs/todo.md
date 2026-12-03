@@ -13,11 +13,7 @@ Bringing every dzong-labs repo to tsong's OpenSSF Best Practices standard (silve
 ## Claude
 
 - [ ] Sungma test-lints pull request: the restriction lints (unwrap, expect, panic, indexing) apply to tests too, as in tsong and bounded-clock. In progress.
-- [ ] Bring the fixes found in the other repos back to tsong:
-  - prepare-commit-msg signs off as the commit author (`git var GIT_AUTHOR_IDENT`, `addIfDifferent`)
-  - release.yml passes `--clobber` when re-uploading to a draft
-  - dco.sh reads the trailers into a variable before grep, so SIGPIPE can't report a signed commit as unsigned
-  - the release build's CFLAGS also remap the cargo home
+- [ ] Merge the three pull requests that restore tsong's sign-off hook (as the committer) and drop `--clobber` from the draft re-upload in bounded-clock, Shinje and Sungma, so every repository's hook and DCO check match tsong's.
 - [ ] Update each repo's GOVERNANCE "Continuity" section once the second person has admin or owner rights. Name them and their role, and say they can manage issues, merge pull requests and cut releases, signing releases with their own key. tsong's section must also drop its successor-setting claim: GitHub's successor setting covers repos owned by a personal account, not an organization's. Then change each repo's `access_continuity` badge answer to Met, citing that section.
 - [ ] Open good-first-issue issues on bounded-clock and Shinje, in their new projects. bounded-clock candidates: the ROADMAP's benchmark and container-platform checks, and seed corpora for the fuzz targets.
 - [ ] Fill in Sungma's `test_branch_coverage80` figure from its first weekly run.
@@ -39,3 +35,4 @@ Bringing every dzong-labs repo to tsong's OpenSSF Best Practices standard (silve
 ## Done
 
 - 2026-12-02: the `dzong-labs` code security configuration (Dependabot alerts and security updates, secret scanning with push protection, private vulnerability reporting, CodeQL default setup off) is enforced on all four repos and is the default for new ones.
+- 2026-12-02: tsong #109 signs off as the committer alongside other sign-offs, and hardens dco.sh and the release build's CFLAGS. The same hook and DCO check are in this repository.
