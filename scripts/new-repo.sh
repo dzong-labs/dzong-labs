@@ -139,35 +139,25 @@ status=attached"; then
   fi
 }
 
-# Each required check, a tab, and the workflow that reports it. A rust/
-# layer that is moving to the root counts before its pull request merges,
-# so its checks are required from the start. A gate job's id ends in
-# passed, and its check is its name; a name that could break the ruleset's
-# JSON, or an expression GitHub would expand, isn't one.
+# A rust/ layer that is moving to the root counts before its pull request
+# merges, so its checks are required from the start. A gate job's id ends
+# in passed, and its check is its name; a name that could break the
+# ruleset's JSON, or an expression GitHub would expand, isn't one.
 required_checks() {
   local dirs=(.github/workflows)
   [ "$rust" = true ] && [ "$from_template" = true ] && [ -d "$tmp/repo/rust" ] && dirs+=(rust/.github/workflows)
   {
-    printf 'dco\t.github/workflows/dco.yml\n'
-    git -C "$tmp/repo" grep -HE "^ *(- )?languages?: *['\"]?[a-z-]+['\"]?[[:space:]]*\$" -- "${dirs[@]/%//codeql.yml}" |
-      sed -E "s/^([^:]+):.*languages?: *['\"]?([a-z-]+).*/Analyze (\2)\t\1/" || true
+    echo dco
+    git -C "$tmp/repo" grep -hE "^ *(- )?languages?: *['\"]?[a-z-]+['\"]?[[:space:]]*\$" -- "${dirs[@]/%//codeql.yml}" |
+      sed -E "s/^ *(- )?languages?: *['\"]?([a-z-]+).*/Analyze (\2)/" || true
     git -C "$tmp/repo" ls-files -z -- "${dirs[@]}" | (cd "$tmp/repo" && xargs -0r awk '
-      function flush() { if (name ~ /^[A-Za-z0-9 _.()-]+$/) print name "\t" file; name = "" }
+      function flush() { if (name ~ /^[A-Za-z0-9 _.()-]+$/) print name; name = "" }
       FNR == 1 { flush() }
-      /^  [A-Za-z0-9_-]*passed:[[:space:]]*$/ { flush(); file = FILENAME; name = $1; sub(/:$/, "", name); next }
+      /^  [A-Za-z0-9_-]*passed:[[:space:]]*$/ { flush(); name = $1; sub(/:$/, "", name); next }
       name != "" && /^    name:/ { name = $0; sub(/^    name: *["\047]?/, "", name); sub(/["\047]?[[:space:]]*$/, "", name) }
       name != "" && /^  [^ ]/ { flush() }
       END { flush() }')
   } | sort -u
-}
-
-# A queued pull request waits for its required checks on the merge_group
-# event, so a workflow that doesn't run on it would hold the queue until
-# it times out.
-queue_blockers() {
-  cut -f2 <<< "$1" | sort -u | while IFS= read -r file; do
-    git -C "$tmp/repo" grep -qE '^  merge_group:' -- "$file" || echo "$file"
-  done
 }
 
 ruleset_state() {
@@ -189,11 +179,7 @@ ruleset_state() {
     (.rules[] | select(.type == "required_status_checks").parameters |
       "checks=\([.required_status_checks[] | "\(.context)@\(.integration_id)"] | sort | join(","))",
       "strict=\(.strict_required_status_checks_policy)",
-      "enforce_on_create=\(.do_not_enforce_on_create | not)"),
-    (.rules[] | select(.type == "merge_queue").parameters |
-      "merge_queue=\([.merge_method, .grouping_strategy, .check_response_timeout_minutes,
-        .max_entries_to_build, .max_entries_to_merge, .min_entries_to_merge,
-        .min_entries_to_merge_wait_minutes] | map(tostring) | join(","))")'
+      "enforce_on_create=\(.do_not_enforce_on_create | not)")'
 }
 
 put_ruleset() {
@@ -207,30 +193,19 @@ put_ruleset() {
 }
 
 check_main_ruleset() {
-  local required checks contexts blockers queue_type= queue_state= queue_rule=
-  required=$(required_checks)
-  checks=$(cut -f1 <<< "$required" | sort -u)
-  blockers=$(queue_blockers "$required")
-  if [ -z "$blockers" ]; then
-    queue_type=,merge_queue
-    queue_state=$'\nmerge_queue=SQUASH,ALLGREEN,60,5,5,1,5'
-    queue_rule=',{"type":"merge_queue","parameters":{"merge_method":"SQUASH","grouping_strategy":"ALLGREEN",
-   "check_response_timeout_minutes":60,"max_entries_to_build":5,"max_entries_to_merge":5,
-   "min_entries_to_merge":1,"min_entries_to_merge_wait_minutes":5}}'
-  else
-    drifted "merge queue: held back until ${blockers//$'\n'/, } run on merge_group"
-  fi
+  local checks contexts
+  checks=$(required_checks)
   compare "main ruleset" "$(ruleset_state main)" "enforcement=active
 target=branch
 bypass=
 include=~DEFAULT_BRANCH
 exclude=
-rules=deletion$queue_type,non_fast_forward,pull_request,required_linear_history,required_status_checks
+rules=deletion,non_fast_forward,pull_request,required_linear_history,required_status_checks
 merge=squash
 review=0,true,false,false,false,true,false,0
 checks=$(sed "s/\$/@$github_actions_app/" <<< "$checks" | paste -sd,)
-strict=true
-enforce_on_create=true$queue_state" && return
+strict=false
+enforce_on_create=true" && return
   contexts=$(sed "s/.*/{\"context\":\"&\",\"integration_id\":$github_actions_app}/" <<< "$checks" | paste -sd,)
   put_ruleset main <<EOF
 {"name":"main","target":"branch","enforcement":"active","bypass_actors":[],
@@ -241,7 +216,7 @@ enforce_on_create=true$queue_state" && return
    "require_extra_approval_for_unattributed_changes":true,"require_last_push_approval":false,
    "required_approving_review_count":0,"required_review_thread_resolution":false,"required_reviewers":[]}},
   {"type":"required_status_checks","parameters":{"do_not_enforce_on_create":false,
-   "strict_required_status_checks_policy":true,"required_status_checks":[$contexts]}}$queue_rule]}
+   "strict_required_status_checks_policy":false,"required_status_checks":[$contexts]}}]}
 EOF
 }
 
@@ -385,7 +360,7 @@ if ! probe=$(gh api "repos/$full" --silent 2>&1); then
     fi
     git clone -q --depth 1 -b "$template_ref" "https://github.com/$org/$template.git" "$tmp/repo"
     echo "  would apply the settings, rulesets, project and setup pull request; required checks:"
-    from_template=true required_checks | cut -f1 | sort -u | sed 's/^/    /'
+    from_template=true required_checks | sed 's/^/    /'
     exit 0
   fi
   gh repo create "$full" --template "$org/$template" "$visibility" --description "$description" > /dev/null
