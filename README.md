@@ -31,7 +31,7 @@ A new repository starts from two pieces, because a GitHub template repository co
 - `scripts/new-repo.sh` applies what a template can't carry:
   - repository settings: squash-only merges with auto-merge and branch deletion, Discussions and the wiki, web commit sign-off, immutable releases, and private vulnerability reporting
   - the `dzong-labs` code security configuration
-  - the `main` ruleset, with its required checks
+  - the `main` ruleset, with its required checks, branches up to date before merging, and a merge queue
   - the `release tags` ruleset
   - a project copied from tsong's
 
@@ -43,7 +43,8 @@ scripts/new-repo.sh <name> "<description>" [--rust] [--private] [--dry-run]
 
 The script creates `dzong-labs/<name>` from the template, applies the settings, and opens a pull request that fills in the placeholders (`{{repo}}`, `{{Repo}}`, `{{crate}}`, `{{description}}` and `{{date}}`). With `--rust`, that pull request also moves the `rust/` layer to the root. Merge the pull request, then run the script again: the required checks follow the workflows on `main`, so they are added only once those workflows have merged.
 
-- **Required checks:** `dco` always, `Analyze (<language>)` for each CodeQL language, and `passed` where a workflow has that gate job.
+- **Required checks:** `dco` always, `Analyze (<language>)` for each CodeQL language, and the name of each gate job, a job whose id ends in `passed`, such as `passed` or `proofs passed`.
+- **Merge queue:** squash merges, up to five pull requests at a time, each of which must pass its required checks. A queued pull request waits for its checks on the `merge_group` event, so the script adds the queue only once every workflow that reports a required check runs on it, and until then reports the workflows that don't as drift.
 - **`--private`:** it skips the rulesets, which need GitHub Team on a private repository, and private vulnerability reporting, which GitHub offers on public repositories only.
 - **`--dry-run`:** it prints each change instead of making it.
 
