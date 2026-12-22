@@ -15,6 +15,7 @@ Bringing every dzong-labs repo to tsong's OpenSSF Best Practices standard (silve
 - [ ] Open good-first-issue issues on bounded-clock and Shinje, in their new projects. bounded-clock candidates: the ROADMAP's benchmark and container-platform checks, and seed corpora for the fuzz targets.
 - [ ] Sungma problem-list errors pull request: `Namespace::new` and the lang parsers fail with an error type instead of a bare `Vec`, so tests drop their formatting helpers. In progress.
 - [ ] Fill in Sungma's `test_branch_coverage80` figure from its first weekly run.
+- [ ] Split Sungma into `sungma-*` repositories, tracked by epic [Sungma #298](https://github.com/dzong-labs/Sungma/issues/298). sungma-check ([#301](https://github.com/dzong-labs/Sungma/issues/301)) is extracted first, then sungma-lang ([#300](https://github.com/dzong-labs/Sungma/issues/300)); the clock is done, in bounded-clock. Each new repo starts from the template repo and [scripts/new-repo.sh](../scripts/new-repo.sh) at the OpenSSF standard.
 
 ## Optional
 
