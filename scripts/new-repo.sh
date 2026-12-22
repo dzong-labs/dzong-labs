@@ -148,6 +148,7 @@ required_checks() {
   [ "$rust" = true ] && [ "$from_template" = true ] && [ -d "$tmp/repo/rust" ] && dirs+=(rust/.github/workflows)
   {
     echo dco
+    git -C "$tmp/repo" grep -qE '^  issue:[[:space:]]*$' -- "${dirs[@]/%//issue.yml}" && echo issue
     git -C "$tmp/repo" grep -hE "^ *(- )?languages?: *['\"]?[a-z-]+['\"]?[[:space:]]*\$" -- "${dirs[@]/%//codeql.yml}" |
       sed -E "s/^ *(- )?languages?: *['\"]?([a-z-]+).*/Analyze (\2)/" || true
     git -C "$tmp/repo" ls-files -z -- "${dirs[@]}" | (cd "$tmp/repo" && xargs -0r awk '
@@ -321,11 +322,13 @@ After it merges:
 - Make the continuity arrangement in GOVERNANCE.md: give a second person admin access, or make them an organization owner, then name them and their role in its Continuity section."
   fi
   git add -A
-  git commit -qs -m "Bring $display up to the template"
+  git commit -qs -m "Bring $display up to the template" -m "Fixes N/A"
   git push -q origin "$branch"
   gh pr create -R "$full" --base main --head "$branch" --title "Bring $display up to the template" --body "## What and why
 
 This $(IFS=';'; echo "${work[*]}" | sed 's/;/, and /g'). scripts/new-repo.sh in $org/$org opened this pull request.$followups
+
+Fixes N/A
 
 ## Checklist
 
