@@ -43,7 +43,7 @@ scripts/new-repo.sh <name> "<description>" [--rust] [--private] [--dry-run]
 
 The script creates `dzong-labs/<name>` from the template, applies the settings, and opens a pull request that fills in the placeholders (`{{repo}}`, `{{Repo}}`, `{{crate}}`, `{{description}}` and `{{date}}`). With `--rust`, that pull request also moves the `rust/` layer to the root. Merge the pull request, then run the script again: the required checks follow the workflows on `main`, so they are added only once those workflows have merged.
 
-- **Required checks:** `dco` always, `Analyze (<language>)` for each CodeQL language, and the name of each gate job, a job whose id ends in `passed`, such as `passed` or `proofs passed`.
+- **Required checks:** `dco` always, `issue` when `issue.yml` has its `issue` job, `Analyze (<language>)` for each CodeQL language, and the name of each gate job, a job whose id ends in `passed`, such as `passed` or `proofs passed`.
 - **`--private`:** it skips the rulesets, which need GitHub Team on a private repository, and private vulnerability reporting, which GitHub offers on public repositories only.
 - **`--dry-run`:** it prints each change instead of making it.
 
