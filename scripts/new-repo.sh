@@ -14,14 +14,16 @@ placeholders='\{\{(repo|Repo|crate|description|date)\}\}'
 
 usage() {
   cat >&2 <<'EOF'
-usage: scripts/new-repo.sh <name> "<description>" [--rust] [--private] [--dry-run]
-       scripts/new-repo.sh --check <name> [--rust]
+usage: scripts/new-repo.sh <name> "<description>" [--rust] [--private] [--project <number>] [--dry-run]
+       scripts/new-repo.sh --check <name> [--rust] [--project <number>]
 
 Creates dzong-labs/<name> from dzong-labs/template, or fixes drift in an
 existing repository. A pull request fills in the template's placeholders
 and brings the DCO files back to the template's.
 --rust     moves the template's rust/ layer to the root and requires its checks
 --private  creates the repository private
+--project  links the repository to that project number, and to no other;
+           without it, a repository with no project gets a copy of tsong's
 --dry-run  prints each change instead of making it
 --check    reports drift from the standard and changes nothing
 TEMPLATE_REF compares with another ref of the template, such as an unmerged
@@ -30,19 +32,21 @@ EOF
   exit 2
 }
 
-mode=apply rust=false visibility=--public dry=false repo='' description=''
+mode=apply rust=false visibility=--public dry=false repo='' description='' project=''
 while [ $# -gt 0 ]; do
   case "$1" in
     --check) [ $# -ge 2 ] || usage; mode=check; repo=$2; shift ;;
     --rust) rust=true ;;
     --private) visibility=--private ;;
     --dry-run) dry=true ;;
+    --project) [ $# -ge 2 ] || usage; project=$2; shift ;;
     -*) usage ;;
     *) if [ -z "$repo" ]; then repo=$1; elif [ -z "$description" ]; then description=$1; else usage; fi ;;
   esac
   shift
 done
 [[ $repo =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || usage
+[ -z "$project" ] || [[ $project =~ ^[1-9][0-9]*$ ]] || usage
 check_crate_name() {
   if [ "$mode" = apply ] && [ "$rust" = true ] && ! [[ ${repo,,} =~ ^[a-z][a-z0-9_-]*$ ]]; then
     echo "a Rust repository's name is also its crate's, so it starts with a letter and has only letters, digits, - and _" >&2
@@ -236,24 +240,35 @@ rules=creation,deletion,update" && return
 EOF
 }
 
-linked_project() {
-  gh api graphql -f query="{repository(owner:\"$org\",name:\"$1\"){projectsV2(first:1){nodes{number}}}}" \
-    --jq '.data.repository.projectsV2.nodes[0].number // empty'
+linked_projects() {
+  gh api graphql -f query="{repository(owner:\"$org\",name:\"$1\"){projectsV2(first:100){nodes{number}}}}" \
+    --jq '.data.repository.projectsV2.nodes[].number'
 }
 
 check_project() {
-  local number source
-  [ -n "$(linked_project "$repo")" ] && return
-  drifted "no linked project"
-  [ "$mode" = check ] && return
-  number=$(gh project list --owner "$org" --format json --jq ".projects[] | select(.title == \"$display\") | .number")
-  if [ -z "$number" ]; then
-    source=$(linked_project "$reference_repo")
-    if [ "$dry" = true ]; then
-      echo "  would run: gh project copy $source --source-owner $org --target-owner $org --title $display"
-      return
+  local number source linked
+  linked=$(linked_projects "$repo")
+  if [ -n "$project" ]; then
+    for number in $(grep -vx "$project" <<< "$linked" || true); do
+      drifted "also linked to project $number"
+      change project unlink "$number" --owner "$org" --repo "$full"
+    done
+    grep -qx "$project" <<< "$linked" && return
+    drifted "not linked to project $project, $project_title"
+    number=$project
+  else
+    [ -n "$linked" ] && return
+    drifted "no linked project"
+    [ "$mode" = check ] && return
+    number=$(gh project list --owner "$org" --format json --jq ".projects[] | select(.title == \"$display\") | .number")
+    if [ -z "$number" ]; then
+      source=$(linked_projects "$reference_repo" | head -n 1)
+      if [ "$dry" = true ]; then
+        echo "  would run: gh project copy $source --source-owner $org --target-owner $org --title $display"
+        return
+      fi
+      number=$(gh project copy "$source" --source-owner "$org" --target-owner "$org" --title "$display" --format json --jq .number)
     fi
-    number=$(gh project copy "$source" --source-owner "$org" --target-owner "$org" --title "$display" --format json --jq .number)
   fi
   change project link "$number" --owner "$org" --repo "$full"
 }
@@ -339,6 +354,13 @@ Fixes N/A
   cd - > /dev/null
 }
 
+if [ -n "$project" ] && ! project_title=$(gh project view "$project" --owner "$org" --format json --jq .title 2> /dev/null); then
+  echo "$org has no project $project" >&2
+  exit 1
+fi
+project_plan="project"
+[ -n "$project" ] && project_plan="the link to project $project, $project_title,"
+
 security_config=$(gh api "orgs/$org/code-security/configurations" --jq ".[] | select(.name == \"$security_config_name\") | .id")
 if [ -z "$security_config" ]; then
   echo "$org has no code security configuration named $security_config_name" >&2
@@ -358,11 +380,11 @@ if ! probe=$(gh api "repos/$full" --silent 2>&1); then
   if [ "$dry" = true ]; then
     echo "  would run: gh repo create $full --template $org/$template $visibility --description \"$description\""
     if [ "$visibility" = --private ]; then
-      echo "  would apply the settings, project and setup pull request; private, so no rulesets"
+      echo "  would apply the settings, $project_plan and setup pull request; private, so no rulesets"
       exit 0
     fi
     git clone -q --depth 1 -b "$template_ref" "https://github.com/$org/$template.git" "$tmp/repo"
-    echo "  would apply the settings, rulesets, project and setup pull request; required checks:"
+    echo "  would apply the settings, rulesets, $project_plan and setup pull request; required checks:"
     from_template=true required_checks | sed 's/^/    /'
     exit 0
   fi

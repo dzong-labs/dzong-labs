@@ -33,24 +33,25 @@ A new repository starts from two pieces, because a GitHub template repository co
   - the `dzong-labs` code security configuration
   - the `main` ruleset, with its required checks
   - the `release tags` ruleset
-  - a project copied from tsong's
+  - a link to its product's project
 
 ### Creating a repository
 
 ```sh
-scripts/new-repo.sh <name> "<description>" [--rust] [--private] [--dry-run]
+scripts/new-repo.sh <name> "<description>" [--rust] [--private] [--project <number>] [--dry-run]
 ```
 
 The script creates `dzong-labs/<name>` from the template, applies the settings, and opens a pull request that fills in the placeholders (`{{repo}}`, `{{Repo}}`, `{{crate}}`, `{{description}}` and `{{date}}`). With `--rust`, that pull request also moves the `rust/` layer to the root. Merge the pull request, then run the script again: the required checks follow the workflows on `main`, so they are added only once those workflows have merged.
 
 - **Required checks:** `dco` always, `issue` when `issue.yml` has its `issue` job, `Analyze (<language>)` for each CodeQL language, and the name of each gate job, a job whose id ends in `passed`, such as `passed` or `proofs passed`.
+- **`--project`:** it links the repository to the project with that number, and unlinks it from any other. The organization keeps one project per product, and `gh project list --owner dzong-labs` lists their numbers; a new `sungma-*` repository takes Sungma's, `--project 1`. Without it, a repository with no linked project gets a copy of tsong's, titled after the repository, which suits a new product.
 - **`--private`:** it skips the rulesets, which need GitHub Team on a private repository, and private vulnerability reporting, which GitHub offers on public repositories only.
 - **`--dry-run`:** it prints each change instead of making it.
 
 ### Keeping a repository at the standard
 
 ```sh
-scripts/new-repo.sh --check <name> [--rust]
+scripts/new-repo.sh --check <name> [--rust] [--project <number>]
 ```
 
-`--check` reports drift from the standard and changes nothing. It also reports a DCO hook, `dco.sh` or DCO workflow that isn't byte-identical to the template's. Running the create command on an existing repository fixes the drift: settings directly, and files through a pull request.
+`--check` reports drift from the standard and changes nothing. With `--project`, a repository has drifted unless that is its only linked project; without it, any linked project will do. It also reports a DCO hook, `dco.sh` or DCO workflow that isn't byte-identical to the template's. Running the create command on an existing repository fixes the drift: settings directly, and files through a pull request.
